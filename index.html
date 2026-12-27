@@ -82,18 +82,117 @@
   .fest-list .next { font-weight: 700; color: #e0447c; }
   @media (prefers-color-scheme: dark) { .fest-list .next { color: #ff9ebb; } }
 
-  .love-letter { text-align: left; }
+  .love-letter { text-align: left; padding: 1.4rem 1rem 1.2rem; }
   .love-letter h2 { text-align: center; }
-  .love-hint { text-align: center; opacity: .7; margin: -.3rem 0 1rem; font-size: .95rem; }
-  .love-letter details { background: rgba(255,255,255,.45); border: 1px solid rgba(255,158,187,.55); border-radius: 1rem; padding: 1rem 1.1rem; }
-  @media (prefers-color-scheme: dark) { .love-letter details { background: rgba(255,255,255,.05); } }
-  .love-letter summary { cursor: pointer; text-align: center; font-weight: 700; color: #e0447c; list-style: none; }
-  @media (prefers-color-scheme: dark) { .love-letter summary { color: #ff9ebb; } }
+  .love-hint { text-align: center; opacity: .7; margin: -.3rem 0 1rem; font-size: .92rem; }
+  .love-letter details { border-radius: 1.4rem; }
+  .love-letter summary {
+    cursor: pointer; text-align: center; font-weight: 800; color: #fff; list-style: none;
+    background: linear-gradient(135deg,#ff6b9a,#ff8fab 55%,#ffb3c6);
+    padding: 1rem 1.2rem; border-radius: 999px; font-size: 1.05rem; letter-spacing: .06em;
+    box-shadow: 0 10px 28px rgba(255,107,154,.45); transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .love-letter summary:active { transform: scale(.97); }
   .love-letter summary::-webkit-details-marker { display: none; }
-  .love-body { margin-top: 1.1rem; line-height: 2.05; font-size: 1.02rem; text-indent: 2em; }
-  .love-body p { margin: 0 0 .9rem; }
-  .love-body .love-title { text-align: center; text-indent: 0; font-size: 1.35rem; font-weight: 800; color: #e0447c; margin-bottom: 1.2rem; }
+  .love-letter details[open] summary { margin-bottom: 1rem; }
+  .love-body {
+    max-height: 72vh; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #ff9ebb transparent;
+    border-radius: 1.4rem; padding: 1.6rem 1.15rem 1.4rem 1.5rem;
+    font-family: "Songti SC","STSong","Noto Serif SC","SimSun",serif;
+    color: #5b3440; text-align: justify;
+    background:
+      linear-gradient(90deg, transparent 0, transparent 1.05rem, rgba(255,107,154,.35) 1.05rem, rgba(255,107,154,.35) calc(1.05rem + 1px), transparent calc(1.05rem + 1px)),
+      repeating-linear-gradient(180deg, transparent 0, transparent 2.05rem, rgba(224,68,124,.09) 2.05rem, rgba(224,68,124,.09) calc(2.05rem + 1px)),
+      linear-gradient(170deg,#fffdf7,#fff5f7 60%,#ffeef3);
+    border: 1px solid rgba(255,158,187,.6);
+    box-shadow: inset 0 0 0 6px rgba(255,255,255,.45), 0 18px 44px rgba(214,90,130,.22);
+  }
+  @media (prefers-color-scheme: dark) {
+    .love-body { color: #f3dde3; background:
+      linear-gradient(90deg, transparent 0, transparent 1.05rem, rgba(255,158,187,.3) 1.05rem, rgba(255,158,187,.3) calc(1.05rem + 1px), transparent calc(1.05rem + 1px)),
+      repeating-linear-gradient(180deg, transparent 0, transparent 2.05rem, rgba(255,158,187,.08) 2.05rem, rgba(255,158,187,.08) calc(2.05rem + 1px)),
+      linear-gradient(170deg,#33222a,#2b1c24 60%,#38222e);
+      border-color: rgba(255,158,187,.35); box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+  }
+  .love-cover { text-align: center; padding: .6rem .4rem 1.6rem; }
+  .love-seal {
+    width: 3.4rem; height: 3.4rem; margin: 0 auto .9rem; display: grid; place-items: center;
+    background: linear-gradient(145deg,#ff6b9a,#e0447c); color: #fff; font-size: 1.6rem; font-weight: 800;
+    border-radius: 1rem; transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(224,68,124,.4);
+    border: 2px solid rgba(255,255,255,.75);
+  }
+  .love-to { letter-spacing: .35em; text-indent: .35em; opacity: .65; font-size: .9rem; margin: 0 0 .7rem; }
+  .love-body .love-title { font-size: 1.65rem; font-weight: 900; color: #e0447c; margin: 0; line-height: 1.5; letter-spacing: .03em; }
   @media (prefers-color-scheme: dark) { .love-body .love-title { color: #ff9ebb; } }
+  .love-cover-rule { display:flex; align-items:center; gap:.8rem; margin:1.1rem auto .8rem; max-width:13rem; color:#ff6b9a; }
+  .love-cover-rule::before,.love-cover-rule::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,#ff9ebb); }
+  .love-cover-rule::after { background:linear-gradient(90deg,#ff9ebb,transparent); }
+  .love-cover-sub { opacity:.65; font-size:.92rem; margin:0; letter-spacing:.08em; }
+  .love-chapter {
+    background: rgba(255,255,255,.55); border: 1px solid rgba(255,179,198,.5);
+    border-radius: 1.15rem; padding: 1.15rem 1.05rem .55rem; margin: 0 0 1.1rem;
+    box-shadow: 0 8px 24px rgba(214,90,130,.10);
+  }
+  @media (prefers-color-scheme: dark) { .love-chapter { background: rgba(255,255,255,.05); border-color: rgba(255,158,187,.25); } }
+  .love-chapter-head { display:flex; align-items:center; gap:.6rem; margin-bottom:.9rem; }
+  .love-num {
+    flex:none; width:2rem; height:2rem; display:grid; place-items:center; border-radius:50%;
+    background:#ffe3ec; color:#e0447c; font-weight:800; font-size:.95rem; border:1px solid #ffb3c6;
+  }
+  @media (prefers-color-scheme: dark) { .love-num { background:rgba(255,107,154,.18); color:#ff9ebb; } }
+  .love-chapter-name { font-weight:800; color:#e0447c; letter-spacing:.18em; font-size:1rem; white-space:nowrap; }
+  @media (prefers-color-scheme: dark) { .love-chapter-name { color:#ff9ebb; } }
+  .love-line { flex:1; height:1px; background:linear-gradient(90deg,rgba(255,158,187,.7),transparent); }
+  .love-heart { color:#ff8fab; font-size:.85rem; }
+  .love-chunk { margin: 0 0 .85rem; line-height: 2.05; font-size: 1.04rem; text-indent: 2em; }
+  .love-chunk.first { text-indent: 0; }
+  .love-chunk.first::first-letter {
+    font-size: 2.6em; font-weight: 900; color: #e0447c; float: left;
+    line-height: 1; padding: .06em .12em 0 0;
+  }
+  .love-end { text-align:center; padding: 1rem 0 .4rem; }
+  .love-end-heart { color:#ff6b9a; font-size:1.4rem; margin-bottom:.5rem; animation: bob 2.4s ease-in-out infinite; display:inline-block; }
+  .love-end p { margin:.2rem 0; font-size:1.1rem; font-weight:700; }
+  .love-end .love-end-date { font-size:.88rem; opacity:.6; font-weight:400; letter-spacing:.1em; }
+  @media (max-width: 420px) {
+    .love-body { padding: 1.3rem .85rem 1.1rem 1.25rem; max-height: 76vh; }
+    .love-chunk { font-size: 1rem; }
+    .love-body .love-title { font-size: 1.45rem; }
+    .love-chapter { padding: 1rem .85rem .45rem; }
+  }
+
+  .love-open-btn { width:100%; font-size:1.05rem; letter-spacing:.06em; padding:1rem 1.2rem; }
+  .letter-page {
+    position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column;
+    background: linear-gradient(160deg,#fff7e6,#ffe3ec 55%,#ffd6e0);
+    animation: letterIn .28s ease both;
+  }
+  .letter-page[hidden] { display: none; }
+  @keyframes letterIn { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
+  @media (prefers-color-scheme: dark) { .letter-page { background: linear-gradient(160deg,#241a20,#2e1a24 60%,#3a1f2b); } }
+  .letter-page-bar {
+    flex:none; display:flex; align-items:center; gap:.6rem;
+    padding: calc(.7rem + env(safe-area-inset-top)) .9rem .7rem;
+    background: rgba(255,255,255,.55); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,158,187,.45);
+  }
+  @media (prefers-color-scheme: dark) { .letter-page-bar { background: rgba(30,20,26,.65); } }
+  .letter-back {
+    flex:none; background: rgba(255,255,255,.75); color:#e0447c; box-shadow:none;
+    border:1.5px solid #ff9ebb; padding:.5rem 1rem; font-size:.98rem;
+  }
+  @media (prefers-color-scheme: dark) { .letter-back { background:rgba(255,255,255,.08); color:#ff9ebb; } }
+  .letter-page-title { flex:1; text-align:center; font-weight:800; font-size:1.02rem; }
+  .letter-bar-spacer { flex:none; width:5.2rem; }
+  .letter-page-scroll {
+    flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+    width:100%; max-width:38rem; margin:0 auto;
+    padding: 1.1rem 1rem calc(2rem + env(safe-area-inset-bottom));
+  }
+  .letter-page .love-body { max-height:none; overflow:visible; }
+  .letter-back-bottom { display:block; margin:1.4rem auto .4rem; }
+  body.letter-open { overflow:hidden; }
   footer { margin-top: 2rem; font-size: .82rem; opacity: .5; }
 </style>
 </head>
@@ -130,19 +229,71 @@
   <section class="card love-letter">
     <h2>💌 表白那天的小作文</h2>
     <p class="love-hint">这是蛋蛋表白时写给妍妍的话，原文一字不改放在这里。</p>
-    <details>
-      <summary>打开这封信 ❤</summary>
-      <div class="love-body">
-        <p class="love-title">贺馨妍！我喜欢你！！</p>
-      <p>第一次见到你的时候我只是想把你当做一个普普通通的聊天搭子…但是在后面的相处之下…我发现你是一个说话方式和行为举止都特别特别可爱的一个女孩子…你的一举一动都能精确地撩动我的心弦…我在不知不觉间对你产生了恋爱的感觉…因为这种感觉…所以我就开始要求自己必须要秒回你所有的信息…哪怕自己再忙…看到你的消息也会下意识先放下手里的事…只想第一时间回应你的情绪…而且要是察觉到你有不好的小情绪我要做到第一时间去回应你…因为我真的分不清这是不是新鲜感作祟还是我真的是被你的性格所吸引…我就只能在保持这种关系的情况下一点点的试探…在遇见你之前我其实很少会对一个人投入这么多心思…我习惯保持距离…不会轻易对谁敞开心扉…是因为你的出现打破了我原本的状态…心甘情愿让你走进我的内心…在一天的晚上…也就是8月19号的凌晨…那天你向我表达了心意…这将我的计划全部打乱…那一刻我才真切意识到原来双向奔赴的心动是这么让人雀跃的一件事…我也坦然说出来我自己内心的感受…我很开心你能尊重我的想法…而且我得知你也对我有恋爱想法之后我真的开心得夜不能寐…后来啊…在后面和你的相处之中…我越来越能确定这绝不是一时的新鲜感…而是我真的因为你的性格和人品所吸引…心中对你的喜欢是只增不减…</p>
-      <p>在这段时间里面…我因为太在意你…加上我本身就是一个敏感多疑然后容易胡思乱想的人…所以就多次对你发的信息和推荐的内容进行过度解读…而且在8月24号的凌晨我因为发着低烧加上失眠睡不着就开始胡思乱想…半夜给你发了一堆消息…在我陷入这些不安的时候…你总是能对我进行安慰…这让我更加感觉得到你真的是一个很好很好的人…非常值得我去喜欢…我很感谢上天能够给我这个机会能让我认识你…但是我更加感谢你能陪在我的身边…对我的情感需求你能够很好地解决…接住我的小情绪…包容我的不安…我最感激的就是这点…我也特别清楚…我的敏感多疑会偶尔带给你负担…我不是想要拿性格当做借口…只是想让你知道…我的那些胡思乱想…一切都只是因为太在乎你了…我也在慢慢学着调整自己…尽量不去过度揣测你的一言一行…不再因为一点小事就患得患失…学着去相信你对我的心意…学着把心里的不安好好消化…而不是全部丢给你来承接…我希望我们之间不只有热烈的喜欢…也可以是轻松没有压力的相处呀…我会学着慢慢信任你…也会把我的不安好好和你坦诚沟通…而不是自己闷在心里胡思乱想消耗我们的感情…我会努力变成更稳定、更能给你安全感的人</p>
-      <p>除此之外…你有时候还会给我制造小惊喜…比如在8月21号的下午…你突然发了一个之前你好像推荐过的手写信的视频（我不知道是不是我记错了…我现在去看已经没有推荐了）然后说“你觉得这种糖不糖”结果其实是提前写好的只是在试探我一下…当你给我发手写信的照片的时候我感觉到特别特别的震惊…与此同时给我带来的就是巨大的兴奋…我不敢想象这个世界上真的有一个人能对我这样上心…我特别喜欢你的这一点…当然…不只是这些很隆重的小惊喜…就连很多看似平平淡淡的瞬间也会一点点俘获我的心…哪怕只是随便闲聊、互相转发视频、随口吐槽生活里琐碎的小事…不用刻意找话题…安安静静和你聊天的时刻…我也会觉得特别踏实…很多时候我盯着屏幕…光是看到你的消息提示我的心情就会越来越好…</p>
-      <p>其实我比想象中更加需要你、喜欢你…因为我真的特别特别在意你…你总是可以左右我的情绪…我很喜欢每次在查看手机的时候能够看到你的消息…我喜欢你分享给我视频的时候可爱的样子…也喜欢你在给我分享生活的时候给我带来的安全感…我喜欢你不管大大小小的事都和我说…这样真的能让我感觉到我正在被需要…在和你的相处过程中…我在这上面感受到了莫大的幸福感…虽然我们现在隔着屏幕…很多时刻没有办法立刻陪在你的身边…但我心里不止一次幻想过以后…我很期待以后可以真正走到你的现实里…不只是线上聊天…能够实实在在地陪伴你…见证你生活里大大小小的时刻…我想要的不是短暂的感情…而是长久的陪伴…我知道异地恋会有很多难熬的时刻…会有见不到面的遗憾…也会有情绪没办法当面诉说的无奈…但我非常愿意和你一起慢慢跨过这些阻碍…距离从来不是我们之间的阻碍…反而会让我更加期待和你见面的那天…我不奢求我们之间永远没有矛盾…两个人相处总会有磕磕绊绊…我只希望不管发生什么，我们都愿意好好沟通…不要轻易把彼此推开…</p>
-      <p>遇见你之后我才明白原来喜欢一个人…是会心甘情愿变得柔软…变得愿意为了两个人的未来去努力…当然…我既然决定喜欢你…就没打算轻易放手…这份心动绝对绝对不是一时兴起…而是每一天都更深一点…是你让我心里多了一个惦记的人…每当我想起你的时候…嘴角总会忍不住上扬…心情都会变得舒畅…能遇见你真的很不容易…所以我绝不会把你弄丢…当然你也别想着推开我…我真的不想让谁来替代你…也真的不愿重新认识谁…这辈子我就只想要你一个…</p>
-      <p>梳理完我们的点滴回忆…一字一句写下这些心事的时候…我才发现自己对你的喜欢又浓厚了一分…絮絮叨叨地说了这么多细碎的过往…如果你耐心读到了这里…那我想认真地问你：你愿意正式和我在一起，做我的女朋友吗？</p>
-      </div>
-    </details>
+    <button type="button" class="love-open-btn" id="open-letter">💌 打开这封信 ❤</button>
   </section>
+
+  <div id="letter-page" class="letter-page" role="dialog" aria-modal="true" aria-label="表白那天的小作文" hidden>
+    <div class="letter-page-bar">
+      <button type="button" class="letter-back" id="close-letter">‹ 返回</button>
+      <div class="letter-page-title">💌 表白那天的小作文</div>
+      <div class="letter-bar-spacer"></div>
+    </div>
+    <div class="letter-page-scroll" id="letter-scroll">
+      <div class="love-body">
+        <div class="love-cover">
+          <div class="love-seal">妍</div>
+          <p class="love-to">致 · 贺馨妍</p>
+          <p class="love-title">贺馨妍！我喜欢你！！</p>
+          <div class="love-cover-rule"><span>♥</span></div>
+          <p class="love-cover-sub">蛋蛋表白那天，一字一句写给你的话</p>
+        </div>
+        <section class="love-chapter">
+          <div class="love-chapter-head"><span class="love-num">壹</span><span class="love-chapter-name">初见心动</span><span class="love-line"></span><span class="love-heart">♥</span></div>
+          <p class="love-chunk first">第一次见到你的时候我只是想把你当做一个普普通通的聊天搭子…但是在后面的相处之下…我发现你是一个说话方式和行为举止都特别特别可爱的一个女孩子…你的一举一动都能精确地撩动我的心弦…我在不知不觉间对你产生了恋爱的感觉…因为这种感觉…</p>
+          <p class="love-chunk">所以我就开始要求自己必须要秒回你所有的信息…哪怕自己再忙…看到你的消息也会下意识先放下手里的事…只想第一时间回应你的情绪…而且要是察觉到你有不好的小情绪我要做到第一时间去回应你…</p>
+          <p class="love-chunk">因为我真的分不清这是不是新鲜感作祟还是我真的是被你的性格所吸引…我就只能在保持这种关系的情况下一点点的试探…在遇见你之前我其实很少会对一个人投入这么多心思…我习惯保持距离…不会轻易对谁敞开心扉…是因为你的出现打破了我原本的状态…</p>
+          <p class="love-chunk">心甘情愿让你走进我的内心…在一天的晚上…也就是8月19号的凌晨…那天你向我表达了心意…这将我的计划全部打乱…那一刻我才真切意识到原来双向奔赴的心动是这么让人雀跃的一件事…我也坦然说出来我自己内心的感受…我很开心你能尊重我的想法…</p>
+          <p class="love-chunk">而且我得知你也对我有恋爱想法之后我真的开心得夜不能寐…后来啊…在后面和你的相处之中…我越来越能确定这绝不是一时的新鲜感…而是我真的因为你的性格和人品所吸引…心中对你的喜欢是只增不减…</p>
+        </section>
+        <section class="love-chapter">
+          <div class="love-chapter-head"><span class="love-num">贰</span><span class="love-chapter-name">患得患失</span><span class="love-line"></span><span class="love-heart">♥</span></div>
+          <p class="love-chunk">在这段时间里面…我因为太在意你…加上我本身就是一个敏感多疑然后容易胡思乱想的人…所以就多次对你发的信息和推荐的内容进行过度解读…而且在8月24号的凌晨我因为发着低烧加上失眠睡不着就开始胡思乱想…半夜给你发了一堆消息…在我陷入这些不安的时候…</p>
+          <p class="love-chunk">你总是能对我进行安慰…这让我更加感觉得到你真的是一个很好很好的人…非常值得我去喜欢…我很感谢上天能够给我这个机会能让我认识你…但是我更加感谢你能陪在我的身边…对我的情感需求你能够很好地解决…接住我的小情绪…包容我的不安…我最感激的就是这点…</p>
+          <p class="love-chunk">我也特别清楚…我的敏感多疑会偶尔带给你负担…我不是想要拿性格当做借口…只是想让你知道…我的那些胡思乱想…一切都只是因为太在乎你了…我也在慢慢学着调整自己…尽量不去过度揣测你的一言一行…不再因为一点小事就患得患失…学着去相信你对我的心意…</p>
+          <p class="love-chunk">学着把心里的不安好好消化…而不是全部丢给你来承接…我希望我们之间不只有热烈的喜欢…也可以是轻松没有压力的相处呀…我会学着慢慢信任你…也会把我的不安好好和你坦诚沟通…而不是自己闷在心里胡思乱想消耗我们的感情…</p>
+          <p class="love-chunk">我会努力变成更稳定、更能给你安全感的人</p>
+        </section>
+        <section class="love-chapter">
+          <div class="love-chapter-head"><span class="love-num">叁</span><span class="love-chapter-name">小小惊喜</span><span class="love-line"></span><span class="love-heart">♥</span></div>
+          <p class="love-chunk">除此之外…你有时候还会给我制造小惊喜…比如在8月21号的下午…你突然发了一个之前你好像推荐过的手写信的视频（我不知道是不是我记错了…我现在去看已经没有推荐了）然后说“你觉得这种糖不糖”结果其实是提前写好的只是在试探我一下…</p>
+          <p class="love-chunk">当你给我发手写信的照片的时候我感觉到特别特别的震惊…与此同时给我带来的就是巨大的兴奋…我不敢想象这个世界上真的有一个人能对我这样上心…我特别喜欢你的这一点…当然…不只是这些很隆重的小惊喜…就连很多看似平平淡淡的瞬间也会一点点俘获我的心…</p>
+          <p class="love-chunk">哪怕只是随便闲聊、互相转发视频、随口吐槽生活里琐碎的小事…不用刻意找话题…安安静静和你聊天的时刻…我也会觉得特别踏实…很多时候我盯着屏幕…光是看到你的消息提示我的心情就会越来越好…</p>
+        </section>
+        <section class="love-chapter">
+          <div class="love-chapter-head"><span class="love-num">肆</span><span class="love-chapter-name">长久陪伴</span><span class="love-line"></span><span class="love-heart">♥</span></div>
+          <p class="love-chunk">其实我比想象中更加需要你、喜欢你…因为我真的特别特别在意你…你总是可以左右我的情绪…我很喜欢每次在查看手机的时候能够看到你的消息…我喜欢你分享给我视频的时候可爱的样子…也喜欢你在给我分享生活的时候给我带来的安全感…</p>
+          <p class="love-chunk">我喜欢你不管大大小小的事都和我说…这样真的能让我感觉到我正在被需要…在和你的相处过程中…我在这上面感受到了莫大的幸福感…虽然我们现在隔着屏幕…很多时刻没有办法立刻陪在你的身边…但我心里不止一次幻想过以后…我很期待以后可以真正走到你的现实里…</p>
+          <p class="love-chunk">不只是线上聊天…能够实实在在地陪伴你…见证你生活里大大小小的时刻…我想要的不是短暂的感情…而是长久的陪伴…我知道异地恋会有很多难熬的时刻…会有见不到面的遗憾…也会有情绪没办法当面诉说的无奈…但我非常愿意和你一起慢慢跨过这些阻碍…</p>
+          <p class="love-chunk">距离从来不是我们之间的阻碍…反而会让我更加期待和你见面的那天…我不奢求我们之间永远没有矛盾…两个人相处总会有磕磕绊绊…我只希望不管发生什么，我们都愿意好好沟通…不要轻易把彼此推开…</p>
+        </section>
+        <section class="love-chapter">
+          <div class="love-chapter-head"><span class="love-num">伍</span><span class="love-chapter-name">只想要你</span><span class="love-line"></span><span class="love-heart">♥</span></div>
+          <p class="love-chunk">遇见你之后我才明白原来喜欢一个人…是会心甘情愿变得柔软…变得愿意为了两个人的未来去努力…当然…我既然决定喜欢你…就没打算轻易放手…这份心动绝对绝对不是一时兴起…而是每一天都更深一点…是你让我心里多了一个惦记的人…每当我想起你的时候…</p>
+          <p class="love-chunk">嘴角总会忍不住上扬…心情都会变得舒畅…能遇见你真的很不容易…所以我绝不会把你弄丢…当然你也别想着推开我…我真的不想让谁来替代你…也真的不愿重新认识谁…这辈子我就只想要你一个…</p>
+        </section>
+        <section class="love-chapter">
+          <div class="love-chapter-head"><span class="love-num">陆</span><span class="love-chapter-name">想问你</span><span class="love-line"></span><span class="love-heart">♥</span></div>
+          <p class="love-chunk">梳理完我们的点滴回忆…一字一句写下这些心事的时候…我才发现自己对你的喜欢又浓厚了一分…絮絮叨叨地说了这么多细碎的过往…如果你耐心读到了这里…那我想认真地问你：你愿意正式和我在一起，做我的女朋友吗？</p>
+        </section>
+        <div class="love-end">
+          <div class="love-end-heart">♥</div>
+          <p>—— 蛋蛋</p>
+          <p class="love-end-date">2026.8.27 · 我们在一起啦</p>
+        </div>
+      </div>
+      <button type="button" class="letter-back-bottom" id="close-letter-bottom">‹ 看完啦，返回小站</button>
+    </div>
+  </div>
 
   <section class="card">
     <button id="poke">戳一下蛋蛋</button>
@@ -356,6 +507,30 @@
       banner.textContent = todays.icon + ' ' + todays.msg;
       setTimeout(() => burst(innerWidth/2, innerHeight/3, 50), 600);
     }
+  })();
+
+
+  // 表白信二级界面
+  (function letterPage() {
+    const page = document.getElementById('letter-page');
+    const scroll = document.getElementById('letter-scroll');
+    function open(push) {
+      page.hidden = false;
+      document.body.classList.add('letter-open');
+      scroll.scrollTop = 0;
+      if (push && location.hash !== '#letter') history.pushState({letter:true}, '', '#letter');
+    }
+    function close(fromPop) {
+      page.hidden = true;
+      document.body.classList.remove('letter-open');
+      if (!fromPop && location.hash === '#letter') history.back();
+    }
+    document.getElementById('open-letter').addEventListener('click', () => open(true));
+    document.getElementById('close-letter').addEventListener('click', () => close(false));
+    document.getElementById('close-letter-bottom').addEventListener('click', () => close(false));
+    addEventListener('popstate', () => { location.hash === '#letter' ? open(false) : close(true); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !page.hidden) close(false); });
+    if (location.hash === '#letter') open(false);
   })();
 
   fetch('/api/hello').then(r => r.json()).then(d => {
