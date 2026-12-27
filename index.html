@@ -228,6 +228,47 @@
   @media(prefers-color-scheme:dark){.subpage #secret{background:rgba(255,255,255,.05);color:inherit}}
   .subpage .letter{font-size:1.08rem}
   body.subpage-open{overflow:hidden}
+
+  .menu-cat{grid-column:1/-1;text-align:left;font-weight:800;color:#e0447c;margin:.7rem .2rem -.2rem;font-size:1rem}
+  @media(prefers-color-scheme:dark){.menu-cat{color:#ff9ebb}}
+  .big-num{font-size:3.2rem;font-weight:900;color:#e0447c;line-height:1.2}
+  @media(prefers-color-scheme:dark){.big-num{color:#ff9ebb}}
+  .draw-card{font-size:1.35rem;font-weight:700;line-height:1.8;padding:1.8rem 1.2rem;border-radius:1.25rem;margin:.6rem 0 1.2rem;background:linear-gradient(160deg,#fff7e6,#ffe3ec);border:1px dashed #ff8fab;color:#c23368;min-height:8rem;display:grid;place-items:center}
+  @media(prefers-color-scheme:dark){.draw-card{background:rgba(255,107,154,.12);color:#ffc2d4}}
+  .check-list{text-align:left;display:grid;gap:.55rem}
+  .check-item{display:flex;gap:.7rem;align-items:flex-start;background:rgba(255,255,255,.6);border:1px solid rgba(255,179,198,.5);border-radius:.9rem;padding:.75rem .9rem;cursor:pointer;line-height:1.5}
+  .check-item.done{opacity:.55;text-decoration:line-through}
+  .check-item input{width:1.25rem;height:1.25rem;accent-color:#ff6b9a;flex:none;margin-top:.15rem}
+  @media(prefers-color-scheme:dark){.check-item{background:rgba(255,255,255,.06)}}
+  .progress{height:1rem;background:rgba(255,158,187,.3);border-radius:999px;overflow:hidden;margin:.8rem 0}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#ff6b9a,#ffb3c6);border-radius:999px;transition:width .4s}
+  .timeline{text-align:left;position:relative;padding-left:1.6rem}
+  .timeline:before{content:"";position:absolute;left:.45rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(#ff6b9a,#ffd6e0)}
+  .tl-item{position:relative;margin:0 0 1.1rem;background:rgba(255,255,255,.6);border-radius:1rem;padding:.9rem 1rem;border:1px solid rgba(255,179,198,.5);line-height:1.7}
+  .tl-item:before{content:"❤";position:absolute;left:-1.6rem;top:.85rem;color:#ff6b9a;background:#ffe3ec;width:1.1rem;height:1.1rem;border-radius:50%;display:grid;place-items:center;font-size:.65rem}
+  .tl-date{font-weight:800;color:#e0447c}
+  @media(prefers-color-scheme:dark){.tl-item{background:rgba(255,255,255,.06)}.tl-date{color:#ff9ebb}}
+  .mood-row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+  .mood-btn{font-size:1.8rem;padding:.7rem .9rem;background:rgba(255,255,255,.7);box-shadow:none;border:2px solid transparent}
+  .mood-btn.sel{border-color:#ff6b9a;background:#ffe3ec}
+  .quiz-opt{display:block;width:100%;margin:.6rem 0;background:rgba(255,255,255,.7);color:#c23368;box-shadow:none;border:1.5px solid #ff9ebb}
+  .quiz-opt.right{background:#d9f7e3;color:#137333;border-color:#5ec97e}
+  .quiz-opt.wrong{background:#ffe0e0;color:#b3261e;border-color:#ff8a8a}
+  .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0}
+  .mem-card{aspect-ratio:1;font-size:1.9rem;padding:0;background:linear-gradient(145deg,#ff8fab,#ffb3c6);border-radius:1rem}
+  .mem-card.open{background:#fff0f4}
+  .mem-card.matched{background:#d9f7e3;opacity:.75}
+  .coupon{border:2px dashed #ff8fab;border-radius:1.2rem;padding:1.2rem;margin:.8rem 0;background:linear-gradient(160deg,#fffdf7,#fff0f4);color:#5b3440}
+  .coupon.used{opacity:.45}
+  .coupon b{font-size:1.25rem;color:#e0447c}
+  .star-canvas{width:100%;height:320px;border-radius:1.25rem;background:linear-gradient(180deg,#1b1035,#3a1f4d 60%,#6b2a4a);display:block}
+  .breath{width:10rem;height:10rem;margin:1.5rem auto;border-radius:50%;background:radial-gradient(circle,#ffb3c6,#ff6b9a);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.2rem;transition:transform 4s ease-in-out}
+  .scratch-wrap{position:relative;border-radius:1.25rem;overflow:hidden}
+  .scratch-under{padding:2.2rem 1rem;font-size:1.4rem;font-weight:800;color:#e0447c;background:linear-gradient(160deg,#fff7e6,#ffe3ec);min-height:9rem;display:grid;place-items:center;line-height:1.7}
+  #scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .mini-list{text-align:left;line-height:2}
+  .tag{display:inline-block;background:#ffe3ec;color:#c23368;border-radius:999px;padding:.15rem .8rem;margin:.2rem;font-weight:700}
+  @media(prefers-color-scheme:dark){.tag{background:rgba(255,107,154,.2);color:#ffc2d4}}
   footer { margin-top: 2rem; font-size: .82rem; opacity: .5; }
 </style>
 </head>
@@ -247,14 +288,54 @@
 
   <div id="festival-banner"></div>
 
+  <section class="card" id="home-play">
+    <h2>🥚 直接戳着玩</h2>
+    <button id="poke" style="width:100%;padding:1.2rem;font-size:1.15rem">戳一下蛋蛋</button>
+    <div id="msg"></div>
+    <div class="row" style="margin-top:.6rem">
+      <button class="ghost" id="home-miss">💗 想你了 <span id="home-miss-num"></span></button>
+      <button class="ghost" id="home-praise">🌸 夸夸我</button>
+      <button class="ghost" id="home-hearts">💞 爱心雨</button>
+      <button class="ghost" id="home-fortune">🔮 抽个签</button>
+    </div>
+    <p id="home-play-msg" style="min-height:1.8em;font-weight:700;color:#e0447c;margin:.8rem 0 0"></p>
+  </section>
+
+
   <nav class="menu-grid" aria-label="小站菜单">
     <button type="button" class="menu-tile wide" data-open="letter"><span class="ic">💌</span><b>表白那天的小作文</b><span>蛋蛋一字一句写给妍妍的话</span></button>
     <button type="button" class="menu-tile" data-open="fest"><span class="ic">🎂</span><b>生日 &amp; 节日</b><span>倒计时都在这里</span></button>
     <button type="button" class="menu-tile" data-open="game"><span class="ic">🎲</span><b>纠结一下</b><span>今天吃什么 · 周末去哪玩</span></button>
-    <button type="button" class="menu-tile" data-open="poke"><span class="ic">🥚</span><b>戳一下蛋蛋</b><span>戳出爱心和悄悄话</span></button>
     <button type="button" class="menu-tile" data-open="code"><span class="ic">🔐</span><b>暗号信箱</b><span>输入我们的日子打开</span></button>
     <button type="button" class="menu-tile" data-open="wish"><span class="ic">💝</span><b>留言 / 许愿</b><span>想对蛋蛋说什么</span></button>
     <button type="button" class="menu-tile" data-open="note"><span class="ic">✉️</span><b>小纸条</b><span>蛋蛋留给妍妍的话</span></button>
+
+    <div class="menu-cat">💗 想你的时候</div>
+    <button type="button" class="menu-tile" data-open="miss"><span class="ic">💗</span><b>想你了</b><span>点一下，蛋蛋就知道</span></button>
+    <button type="button" class="menu-tile" data-open="cards"><span class="ic">🃏</span><b>情话抽卡</b><span>每天抽一张专属卡</span></button>
+    <button type="button" class="menu-tile" data-open="praise"><span class="ic">🌸</span><b>夸夸生成器</b><span>妍妍值得所有夸夸</span></button>
+    <button type="button" class="menu-tile" data-open="reasons"><span class="ic">💖</span><b>喜欢你的理由</b><span>52个理由慢慢看</span></button>
+    <button type="button" class="menu-tile" data-open="hug"><span class="ic">🤗</span><b>抱抱券</b><span>随时兑换一个抱抱</span></button>
+    <button type="button" class="menu-tile" data-open="scratch"><span class="ic">🎁</span><b>刮刮乐</b><span>刮开有惊喜</span></button>
+    <div class="menu-cat">📖 我们的故事</div>
+    <button type="button" class="menu-tile" data-open="timeline"><span class="ic">🕰️</span><b>我们的时光轴</b><span>从心动到在一起</span></button>
+    <button type="button" class="menu-tile" data-open="miles"><span class="ic">🏆</span><b>纪念日里程碑</b><span>100天、520天…</span></button>
+    <button type="button" class="menu-tile" data-open="list100"><span class="ic">📝</span><b>恋爱清单</b><span>想和你做的100件事</span></button>
+    <button type="button" class="menu-tile" data-open="wishes"><span class="ic">🌟</span><b>愿望清单</b><span>写下想实现的愿望</span></button>
+    <div class="menu-cat">🎮 一起玩</div>
+    <button type="button" class="menu-tile" data-open="fortune"><span class="ic">🔮</span><b>今日运势签</b><span>抽一支甜甜的签</span></button>
+    <button type="button" class="menu-tile" data-open="quiz"><span class="ic">❓</span><b>情侣问答</b><span>你有多了解我们</span></button>
+    <button type="button" class="menu-tile" data-open="memory"><span class="ic">🧩</span><b>爱心翻牌</b><span>找出成对的爱心</span></button>
+    <button type="button" class="menu-tile" data-open="meter"><span class="ic">💘</span><b>今日心动值</b><span>测测今天多心动</span></button>
+    <button type="button" class="menu-tile" data-open="dice"><span class="ic">🎲</span><b>抛硬币决定</b><span>纠结交给命运</span></button>
+    <button type="button" class="menu-tile" data-open="dateidea"><span class="ic">🎡</span><b>约会灵感</b><span>随机一个约会点子</span></button>
+    <div class="menu-cat">🌙 陪伴小角落</div>
+    <button type="button" class="menu-tile" data-open="mood"><span class="ic">🌈</span><b>心情记录</b><span>记下今天的心情</span></button>
+    <button type="button" class="menu-tile" data-open="stars"><span class="ic">✨</span><b>星空许愿</b><span>点一点星星许愿</span></button>
+    <button type="button" class="menu-tile" data-open="music"><span class="ic">🎵</span><b>晚安氛围音</b><span>轻轻的旋律陪你</span></button>
+    <button type="button" class="menu-tile" data-open="breath"><span class="ic">🫧</span><b>深呼吸</b><span>累了就慢慢呼吸</span></button>
+    <button type="button" class="menu-tile" data-open="countdown"><span class="ic">⏳</span><b>重要日子秒数</b><span>一秒一秒数着等</span></button>
+    <button type="button" class="menu-tile" data-open="hearts"><span class="ic">💞</span><b>爱心雨</b><span>让爱心下个不停</span></button>
   </nav>
 
   <section class="card" data-page="fest" data-title="🎂 生日 & 节日倒计时">
@@ -340,11 +421,6 @@
     </div>
   </div>
 
-  <section class="card" data-page="poke" data-title="🥚 戳一下蛋蛋">
-    <button id="poke">戳一下蛋蛋</button>
-    <div id="msg"></div>
-  </section>
-
   <section class="card" data-page="game" data-title="🎲 纠结的时候点一下">
     <h2>🎲 纠结的时候点一下</h2>
     <div class="game-result" id="game-result">今天干点啥呢？</div>
@@ -376,6 +452,113 @@
     <div id="wish-status"></div>
   </section>
 
+
+  <section class="card" data-page="miss" data-title="💗 想你了">
+    <h2>💗 想你了按钮</h2><p style="opacity:.75">想蛋蛋的时候就点一下，次数会记在这台手机里。</p>
+    <div class="big-num" id="miss-num">0</div><p id="miss-msg">已经想了这么多次啦</p>
+    <button id="miss-btn" style="width:100%;padding:1.2rem;font-size:1.2rem">💗 想你了</button>
+  </section>
+  <section class="card" data-page="cards" data-title="🃏 情话抽卡">
+    <h2>🃏 情话抽卡</h2><div class="draw-card" id="card-box">点下面抽一张属于妍妍的卡</div>
+    <button id="draw-card" style="width:100%">抽一张</button><p id="card-count" style="opacity:.65"></p>
+  </section>
+  <section class="card" data-page="praise" data-title="🌸 夸夸生成器">
+    <h2>🌸 夸夸生成器</h2><div class="draw-card" id="praise-box">妍妍今天也超棒的</div>
+    <button id="praise-btn" style="width:100%">再夸一句</button>
+  </section>
+  <section class="card" data-page="reasons" data-title="💖 喜欢你的理由">
+    <h2>💖 喜欢你的理由</h2><div class="draw-card" id="reason-box">点一下，随机一个理由</div>
+    <div class="row"><button class="ghost" id="reason-prev">上一个</button><button id="reason-next">下一个理由</button></div>
+    <p id="reason-idx" style="opacity:.65"></p>
+  </section>
+  <section class="card" data-page="hug" data-title="🤗 抱抱券">
+    <h2>🤗 抱抱券钱包</h2><p style="opacity:.75">这些券永远有效，见面就能兑换，隔着屏幕先云抱抱。</p><div id="coupons"></div>
+  </section>
+  <section class="card" data-page="scratch" data-title="🎁 刮刮乐">
+    <h2>🎁 爱心刮刮乐</h2><p style="opacity:.75">用手指刮开银色区域</p>
+    <div class="scratch-wrap"><div class="scratch-under" id="scratch-under"></div><canvas id="scratch" width="600" height="300"></canvas></div>
+    <div style="margin-top:1rem"><button class="ghost" id="scratch-new">换一张</button></div>
+  </section>
+  <section class="card" data-page="timeline" data-title="🕰️ 我们的时光轴">
+    <h2>🕰️ 我们的时光轴</h2><div class="timeline">
+      <div class="tl-item"><div class="tl-date">第一次聊天</div>本来只想当个普普通通的聊天搭子，结果越聊越心动。</div>
+      <div class="tl-item"><div class="tl-date">8月19日凌晨</div>妍妍表达了心意，蛋蛋开心得夜不能寐。</div>
+      <div class="tl-item"><div class="tl-date">8月21日下午</div>手写信的惊喜，蛋蛋震惊又兴奋，被上心到了。</div>
+      <div class="tl-item"><div class="tl-date">8月24日凌晨</div>蛋蛋胡思乱想的夜晚，妍妍温柔地接住了所有小情绪。</div>
+      <div class="tl-item"><div class="tl-date">2026年8月27日</div>表白成功，我们正式在一起啦 ❤</div>
+      <div class="tl-item"><div class="tl-date">以后每一天</div>长久陪伴，慢慢跨过距离，见证彼此生活里大大小小的时刻。</div>
+    </div>
+  </section>
+  <section class="card" data-page="miles" data-title="🏆 纪念日里程碑">
+    <h2>🏆 纪念日里程碑</h2><div id="miles-list"></div>
+  </section>
+  <section class="card" data-page="list100" data-title="📝 恋爱清单100件事">
+    <h2>📝 想和你做的100件事</h2><div class="progress"><i id="list-bar"></i></div><p id="list-count"></p>
+    <div class="check-list" id="list100"></div>
+  </section>
+  <section class="card" data-page="wishes" data-title="🌟 愿望清单">
+    <h2>🌟 我们的愿望清单</h2>
+    <div class="code-row"><input type="text" id="wish-input" maxlength="60" placeholder="写下一个愿望…" style="letter-spacing:normal;text-align:left"><button class="ghost" id="wish-add">加上</button></div>
+    <div class="check-list" id="wish-list" style="margin-top:1rem"></div>
+  </section>
+  <section class="card" data-page="fortune" data-title="🔮 今日运势签">
+    <h2>🔮 今日运势签</h2><div class="draw-card" id="fortune-box">摇一摇签筒，看看今天的甜度</div>
+    <button id="fortune-btn" style="width:100%">抽一支签</button>
+  </section>
+  <section class="card" data-page="quiz" data-title="❓ 情侣问答">
+    <h2>❓ 情侣问答</h2><p id="quiz-score" style="opacity:.7"></p>
+    <div class="draw-card" id="quiz-q" style="min-height:5rem"></div><div id="quiz-opts"></div>
+    <p id="quiz-msg" style="font-weight:700;color:#e0447c"></p>
+  </section>
+  <section class="card" data-page="memory" data-title="🧩 爱心翻牌">
+    <h2>🧩 爱心翻牌</h2><p id="mem-info" style="opacity:.75">翻开两张一样的就配对成功</p>
+    <div class="mem-grid" id="mem-grid"></div><button class="ghost" id="mem-reset">重新洗牌</button>
+  </section>
+  <section class="card" data-page="meter" data-title="💘 今日心动值">
+    <h2>💘 今日心动值</h2><div class="big-num" id="meter-num">?</div>
+    <div class="progress"><i id="meter-bar" style="width:0"></i></div><p id="meter-msg">点一下测测</p>
+    <button id="meter-btn" style="width:100%">测心动值</button>
+  </section>
+  <section class="card" data-page="dice" data-title="🎲 抛硬币决定">
+    <h2>🎲 纠结交给命运</h2>
+    <input type="text" id="coin-a" placeholder="选项A，比如：吃火锅" style="margin-bottom:.6rem">
+    <input type="text" id="coin-b" placeholder="选项B，比如：吃烧烤">
+    <div class="draw-card" id="coin-box" style="min-height:6rem">🪙</div>
+    <button id="coin-btn" style="width:100%">抛硬币</button>
+  </section>
+  <section class="card" data-page="dateidea" data-title="🎡 约会灵感">
+    <h2>🎡 约会灵感机</h2><div class="draw-card" id="date-box">随机一个约会点子</div>
+    <button id="date-btn" style="width:100%">换一个灵感</button>
+  </section>
+  <section class="card" data-page="mood" data-title="🌈 心情记录">
+    <h2>🌈 今天的心情</h2><div class="mood-row" id="mood-row"></div>
+    <input type="text" id="mood-note" maxlength="80" placeholder="想记一句话也可以…">
+    <div style="margin-top:1rem"><button id="mood-save" style="width:100%">记下来</button></div>
+    <div class="mini-list" id="mood-list" style="margin-top:1rem"></div>
+  </section>
+  <section class="card" data-page="stars" data-title="✨ 星空许愿">
+    <h2>✨ 星空许愿</h2><p style="opacity:.75">点星空任意位置，种下一颗星并许个愿</p>
+    <canvas class="star-canvas" id="star-canvas" width="640" height="420"></canvas>
+    <p id="star-msg">今晚的星星都为妍妍亮着</p>
+  </section>
+  <section class="card" data-page="music" data-title="🎵 晚安氛围音">
+    <h2>🎵 晚安氛围音</h2><p style="opacity:.8;line-height:1.9">轻轻的钢琴小旋律，陪你放松一会儿。记得开声音哦。</p>
+    <div class="draw-card" id="music-box">🎹</div>
+    <button id="music-btn" style="width:100%">播放氛围音</button>
+  </section>
+  <section class="card" data-page="breath" data-title="🫧 深呼吸">
+    <h2>🫧 深呼吸放松</h2><div class="breath" id="breath-ball">准备</div>
+    <p id="breath-msg" style="opacity:.8">跟着圆圈慢慢呼吸，蛋蛋陪你</p>
+    <button id="breath-btn" style="width:100%">开始呼吸练习</button>
+  </section>
+  <section class="card" data-page="countdown" data-title="⏳ 重要日子秒数">
+    <h2>⏳ 一秒一秒数着等</h2><div class="mini-list" id="count-list"></div>
+  </section>
+  <section class="card" data-page="hearts" data-title="💞 爱心雨">
+    <h2>💞 爱心雨</h2><p style="opacity:.8">点一下，让爱心下个不停</p>
+    <div class="draw-card">💗 💖 🩷</div>
+    <button id="hearts-btn" style="width:100%">下爱心雨</button>
+  </section>
   <footer id="server">小站运行中 ❤</footer>
 </main>
 <script>
@@ -627,6 +810,148 @@
     wish.after(count);
     const upd = () => count.textContent = wish.value.length + ' / 500';
     wish.addEventListener('input', upd); upd();
+  })();
+
+
+  // ===== 新增互动功能 =====
+  const $=id=>document.getElementById(id);
+  const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  // 想你了
+  let miss=store.get('miss',0);
+  const missMsgs=[[0,'已经想了这么多次啦'],[10,'想念开始冒泡啦'],[52,'52次，是我爱你的暗号'],[100,'一百次想念，蛋蛋要被想化了'],[520,'520！这份想念被封存啦'],[1314,'1314，一生一世的想念']];
+  function showMiss(){$('miss-num').textContent=miss;$('miss-msg').textContent=[...missMsgs].reverse().find(m=>miss>=m[0])[1];}
+  showMiss();
+  $('miss-btn').addEventListener('click',e=>{miss++;store.set('miss',miss);showMiss();burst(e.clientX,e.clientY,14);});
+  // 情话抽卡
+  const loveCards=['妍妍，你是蛋蛋每天醒来第一个想到的人。','和你聊天的时间，过得总是特别快。','你的笑容是蛋蛋的充电器。','距离再远，想你的心都贴得很近。','今天的风很温柔，像你说话的样子。','蛋蛋想把所有好吃的都分你一半。','你随口说的小事，蛋蛋都记在心里。','有妍妍在，平凡日子也闪闪发光。','想牵你的手，慢慢走很远的路。','你的小情绪，蛋蛋都愿意接住。','妍妍是蛋蛋心里的第一名，永远。','晚安之前，一定要先想你一遍。','你分享的视频，蛋蛋都看得津津有味。','希望妍妍每天都被温柔包围。','蛋蛋的未来计划里，每一页都有你。','你一出现，蛋蛋的心情就自动变好。','想和你一起看很多很多次日落。','妍妍可爱这件事，蛋蛋可以说一辈子。','不管多忙，回复你永远是第一顺位。','这张卡是隐藏款：蛋蛋超超超喜欢你！'];
+  let drawn=store.get('drawn',0);
+  $('card-count').textContent=drawn?'已经抽过 '+drawn+' 张卡啦':'';
+  $('draw-card').addEventListener('click',e=>{const c=pick(loveCards);$('card-box').textContent=c;drawn++;store.set('drawn',drawn);$('card-count').textContent='已经抽过 '+drawn+' 张卡啦';burst(e.clientX,e.clientY,8);});
+  // 夸夸
+  const praiseA=['妍妍今天','妍妍的笑容','妍妍说话的样子','妍妍认真起来的样子','妍妍撒娇的时候','妍妍分享生活的时候'];
+  const praiseB=['可爱得犯规','像小太阳一样暖','让人心跳漏一拍','是蛋蛋见过最甜的','闪闪发光','温柔得不像话'];
+  const praiseC=['，蛋蛋直接心动。','，谁看了不喜欢呀。','，要好好珍藏。','，今天也被治愈了。','，满分都嫌少。'];
+  $('praise-btn').addEventListener('click',()=>{$('praise-box').textContent=pick(praiseA)+pick(praiseB)+pick(praiseC);});
+  // 理由52
+  const reasonBase=['你说话特别可爱','你会接住我的小情绪','你给我制造小惊喜','你分享视频的样子很甜','你愿意听我胡思乱想','你让我想变得更稳定','你的笑容治愈我','你很上心','你尊重我的想法','和你聊天很踏实','你让我感觉被需要','你包容我的不安','你的一举一动都撩动我','你让平凡日子发光','你是我想长久陪伴的人','你让我心甘情愿变柔软','你出现后我不再保持距离','双向奔赴的感觉真好','你记得我的小事','你安慰人很温柔'];
+  const reasons=Array.from({length:52},(_,i)=>'第'+(i+1)+'个理由：'+reasonBase[i%reasonBase.length]+(i>=reasonBase.length?'（重要到要再说一遍）':'')+'。');
+  let rIdx=store.get('reasonIdx',0);
+  function showReason(){$('reason-box').textContent=reasons[rIdx];$('reason-idx').textContent=(rIdx+1)+' / 52';store.set('reasonIdx',rIdx);}
+  showReason();
+  $('reason-next').addEventListener('click',()=>{rIdx=(rIdx+1)%52;showReason();});
+  $('reason-prev').addEventListener('click',()=>{rIdx=(rIdx+51)%52;showReason();});
+  // 抱抱券
+  const couponDefs=[['🤗 普通抱抱券','兑换一个暖暖的抱抱'],['🫂 紧紧抱抱券','抱住就不松手的那种'],['🌙 晚安抱抱券','睡前抱抱，好梦加倍'],['💗 心情不好专用券','不开心时优先兑换'],['🎂 生日限定券','生日当天双倍抱抱'],['♾️ 无限抱抱券','永远有效，不限次数']];
+  let usedCoupons=store.get('coupons',[]);
+  function showCoupons(){$('coupons').innerHTML=couponDefs.map((c,i)=>'<div class="coupon'+(usedCoupons.includes(i)?' used':'')+'"><b>'+c[0]+'</b><p>'+c[1]+'</p><button class="ghost" data-coupon="'+i+'">'+(usedCoupons.includes(i)?'已云兑换，再抱一次':'云兑换抱抱')+'</button></div>').join('');
+    document.querySelectorAll('[data-coupon]').forEach(b=>b.addEventListener('click',e=>{const i=+b.dataset.coupon;if(!usedCoupons.includes(i)){usedCoupons.push(i);store.set('coupons',usedCoupons);}showCoupons();burst(e.clientX,e.clientY,20);}));}
+  showCoupons();
+  // 刮刮乐
+  const scratchPrizes=['🎉 中奖啦：蛋蛋的抱抱一个','🍰 中奖啦：小蛋糕一块（见面兑现）','💗 中奖啦：情话十句','🧋 中奖啦：奶茶一杯','🌟 隐藏奖：妍妍是全世界最可爱','🎁 中奖啦：愿望实现券一张'];
+  function initScratch(){$('scratch-under').textContent=pick(scratchPrizes);const cv=$('scratch'),ctx=cv.getContext('2d');ctx.globalCompositeOperation='source-over';const g=ctx.createLinearGradient(0,0,600,300);g.addColorStop(0,'#ffb3c6');g.addColorStop(1,'#ff8fab');ctx.fillStyle=g;ctx.fillRect(0,0,600,300);ctx.fillStyle='#fff';ctx.font='bold 36px sans-serif';ctx.textAlign='center';ctx.fillText('刮开看看 💗',300,160);ctx.globalCompositeOperation='destination-out';
+    let down=false;const pos=e=>{const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*600/r.width,(t.clientY-r.top)*300/r.height];};
+    const scratch=e=>{if(!down)return;const[x,y]=pos(e);ctx.beginPath();ctx.arc(x,y,42,0,7);ctx.fill();e.preventDefault();};
+    cv.onpointerdown=e=>{down=true;scratch(e);};cv.onpointermove=scratch;cv.onpointerup=cv.onpointerleave=()=>down=false;}
+  initScratch();$('scratch-new').addEventListener('click',initScratch);
+  // 里程碑
+  (function(){const days=Math.floor((Date.now()-START)/86400000)+1;const ms=[7,30,52,100,131,200,300,365,520,730,1000,1314,2000,3650];
+    $('miles-list').innerHTML=ms.map(d=>{const date=new Date(START.getTime()+(d-1)*86400000);const done=days>=d;const pct=Math.min(100,Math.round(days/d*100));
+      return '<div style="text-align:left;margin-bottom:1rem"><b>'+(done?'✅':'⏳')+' '+d+'天</b> <span style="opacity:.65">'+date.getFullYear()+'.'+(date.getMonth()+1)+'.'+date.getDate()+(done?' 已达成':' 还有'+(d-days)+'天')+'</span><div class="progress"><i style="width:'+pct+'%"></i></div></div>';}).join('');})();
+  // 100件事
+  const things=['一起看日落','一起吃火锅','牵手散步','一起看电影','拍一组合照','一起抓娃娃','去海边或湖边','一起做一顿饭','交换手写信','一起听同一首歌','逛夜市吃小吃','一起看星星','给对方起昵称','一起过生日','一起跨年','去游乐园','一起喝奶茶','互相夸夸一整天','一起追一部剧','去公园野餐','一起放风筝','看一场烟花','一起淋一场小雨','给对方做早餐','一起去旅行','拍搞怪视频','一起唱歌','互换手机壁纸','一起种一盆植物','去动物园','一起滑冰或游泳','写未来信','一起看日出','庆祝100天','庆祝520天','一起过七夕','一起过情人节','给对方惊喜','一起逛超市','做情侣手链','一起学一道菜','去图书馆','一起骑单车','看雪或看樱花','一起许愿','保存聊天记录','做纪念册','一起玩游戏','互相按摩肩膀','一起吃冰淇淋','去山顶看风景','一起看演唱会','给对方唱歌','一起熬夜聊天','分享童年故事','见彼此的朋友','一起规划未来','存一个梦想基金','一起过纪念日','拍四格大头贴','一起吃烧烤','去水族馆','一起做手工','互送小礼物','一起看月亮','写100个优点','一起跳舞','去古镇逛逛','一起泡温泉','做早餐三明治','一起看动画片','给对方读故事','一起种花','去草原或森林','一起放孔明灯','庆祝1000天','一起变老','每天说晚安','每天分享日常','生气也要好好沟通','难过时抱抱','开心时分享','一起努力赚钱','一起布置小窝','养一只小宠物','一起学新技能','去看极光或银河','一起坐摩天轮','写诗给对方','一起吃遍一条街','互相剪指甲','一起午睡','看对方小时候照片','一起过圣诞','一起过元旦','给对方惊喜早餐','一起看球赛','去博物馆','一起做蛋糕','牵手走完一条长街','在桥上看夜景','一起数星星许愿','白头偕老'];
+  let doneThings=store.get('things',[]);
+  function showThings(){$('list100').innerHTML=things.map((t,i)=>'<label class="check-item'+(doneThings.includes(i)?' done':'')+'"><input type="checkbox" data-thing="'+i+'" '+(doneThings.includes(i)?'checked':'')+'><span>'+(i+1)+'. '+t+'</span></label>').join('');
+    $('list-bar').style.width=doneThings.length+'%';$('list-count').textContent='已完成 '+doneThings.length+' / 100 件';
+    document.querySelectorAll('[data-thing]').forEach(c=>c.addEventListener('change',()=>{const i=+c.dataset.thing;doneThings=c.checked?[...doneThings,i]:doneThings.filter(x=>x!==i);store.set('things',doneThings);showThings();}));}
+  showThings();
+  // 愿望清单
+  let wishItems=store.get('wishItems',[{t:'早点见面，实实在在陪伴彼此',done:false},{t:'一起过下一个纪念日',done:false}]);
+  function showWishes(){$('wish-list').innerHTML=wishItems.map((w,i)=>'<label class="check-item'+(w.done?' done':'')+'"><input type="checkbox" data-wishitem="'+i+'" '+(w.done?'checked':'')+'><span>'+w.t.replace(/</g,'&lt;')+'</span></label>').join('')||'<p style="opacity:.6">还没有愿望，写一个吧</p>';
+    document.querySelectorAll('[data-wishitem]').forEach(c=>c.addEventListener('change',()=>{wishItems[+c.dataset.wishitem].done=c.checked;store.set('wishItems',wishItems);showWishes();}));}
+  showWishes();
+  $('wish-add').addEventListener('click',()=>{const v=$('wish-input').value.trim();if(!v)return;wishItems.unshift({t:v,done:false});store.set('wishItems',wishItems);$('wish-input').value='';showWishes();});
+  // 运势
+  const fortunes=['🌸 大吉：今天妍妍的笑容会带来好运','💗 上上签：想念的人也在想你','🍀 吉：适合吃点甜的，心情加倍','✨ 大吉：会有小惊喜悄悄靠近','🌙 中吉：早点休息，明天更甜','🧋 吉：奶茶运旺盛，适合犒劳自己','💖 上上签：心动值爆表的一天','🌈 吉：烦恼会自己散开的'];
+  $('fortune-btn').addEventListener('click',e=>{$('fortune-box').textContent=pick(fortunes);burst(e.clientX,e.clientY,10);});
+  // 问答
+  const quiz=[['我们在一起的日子是？',['8月19日','8月27日','9月21日'],1],['妍妍公历生日是？',['9月21日','8月27日','5月20日'],0],['暗号信箱的密码是？',['0520','0827','0921'],1],['手写信惊喜是哪天？',['8月21日','8月24日','8月19日'],0],['妍妍农历生日是？',['八月十五','八月十四','七月初七'],1],['蛋蛋最喜欢的人是？',['妍妍','还是妍妍','永远是妍妍'],0]];
+  let qi=0,qScore=0,qLock=false;
+  function showQuiz(){if(qi>=quiz.length){$('quiz-q').textContent='答完啦！得分 '+qScore+' / '+quiz.length+(qScore===quiz.length?'，满分，太了解我们啦💗':'，没关系，蛋蛋陪你慢慢记');$('quiz-opts').innerHTML='<button class="quiz-opt" id="quiz-restart">再来一轮</button>';$('quiz-restart').onclick=()=>{qi=0;qScore=0;showQuiz();};return;}
+    const[q,opts]=quiz[qi];$('quiz-score').textContent='第 '+(qi+1)+' / '+quiz.length+' 题 · 已答对 '+qScore;$('quiz-q').textContent=q;$('quiz-msg').textContent='';qLock=false;
+    $('quiz-opts').innerHTML=opts.map((o,i)=>'<button class="quiz-opt" data-opt="'+i+'">'+o+'</button>').join('');
+    document.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>{if(qLock)return;qLock=true;const right=quiz[qi][2];const chosen=+b.dataset.opt;
+      document.querySelectorAll('[data-opt]').forEach(x=>{if(+x.dataset.opt===right)x.classList.add('right');});
+      if(chosen===right){qScore++;$('quiz-msg').textContent='答对啦💗';}else{b.classList.add('wrong');$('quiz-msg').textContent='差一点点，正确答案标绿啦';}
+      setTimeout(()=>{qi++;showQuiz();},1100);}));}
+  showQuiz();
+  // 翻牌
+  const memIcons=['💗','🌸','🧋','🎂','🌙','✨','🥚','💌'];
+  let memOpen=[],memMatched=0,memMoves=0,memLock=false;
+  function initMem(){const deck=[...memIcons,...memIcons].sort(()=>Math.random()-.5);memOpen=[];memMatched=0;memMoves=0;
+    $('mem-info').textContent='翻开两张一样的就配对成功';
+    $('mem-grid').innerHTML=deck.map((ic,i)=>'<button class="mem-card" data-mem="'+i+'" data-icon="'+ic+'">❤</button>').join('');
+    document.querySelectorAll('[data-mem]').forEach(c=>c.addEventListener('click',()=>{if(memLock||c.classList.contains('open'))return;c.classList.add('open');c.textContent=c.dataset.icon;memOpen.push(c);
+      if(memOpen.length===2){memMoves++;const[a,b]=memOpen;if(a.dataset.icon===b.dataset.icon){a.classList.add('matched');b.classList.add('matched');memMatched++;memOpen=[];$('mem-info').textContent='配对成功 '+memMatched+' / 8 · 用了 '+memMoves+' 步';if(memMatched===8)$('mem-info').textContent='全部配对成功！用了 '+memMoves+' 步，妍妍记忆力超棒🎉';}
+      else{memLock=true;setTimeout(()=>{a.classList.remove('open');b.classList.remove('open');a.textContent='❤';b.textContent='❤';memOpen=[];memLock=false;},750);}}}));}
+  initMem();$('mem-reset').addEventListener('click',initMem);
+  // 心动值
+  $('meter-btn').addEventListener('click',e=>{const today=new Date().toDateString();let v=store.get('meter-'+today,null);if(v===null){v=88+Math.floor(Math.random()*13);store.set('meter-'+today,v);}
+    let cur=0;const t=setInterval(()=>{cur+=2;if(cur>=v){cur=v;clearInterval(t);}$('meter-num').textContent=cur+'%';$('meter-bar').style.width=cur+'%';},30);
+    $('meter-msg').textContent=v>=100?'心动爆表，蛋蛋的心要跳出来啦💗':'今天也超级心动，明天只会更高';burst(e.clientX,e.clientY,16);});
+  // 硬币
+  $('coin-btn').addEventListener('click',()=>{const a=$('coin-a').value.trim()||'选项A',b=$('coin-b').value.trim()||'选项B';let n=0;const t=setInterval(()=>{$('coin-box').textContent=n%2?'🪙 正面':'🪙 反面';if(++n>12){clearInterval(t);$('coin-box').textContent='命运说：'+(Math.random()<.5?a:b)+' 🎉';}},90);});
+  // 约会灵感
+  const dateIdeas=['一起去吃新开的甜品店','手牵手逛夜市，从头吃到尾','去公园看日落，带两杯奶茶','抓娃娃比赛，输的请喝奶茶','一起看一部老电影','去书店互相挑一本书','拍一组搞怪合照','一起做一顿晚餐','去湖边骑单车','逛花市，买一束小花','一起听现场音乐','在家搭帐篷看星星灯','去动物园看小熊猫','一起做手工陶艺','早起看日出再吃早餐','去游乐园坐摩天轮'];
+  $('date-btn').addEventListener('click',()=>{$('date-box').textContent=pick(dateIdeas);});
+  // 心情
+  const moods=['😊','🥰','😌','😴','🥺','😤','🤒','🌈'];let selMood='🥰';let moodLog=store.get('moodLog',[]);
+  function showMoods(){$('mood-row').innerHTML=moods.map(m=>'<button class="mood-btn'+(m===selMood?' sel':'')+'" data-mood="'+m+'">'+m+'</button>').join('');
+    document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{selMood=b.dataset.mood;showMoods();}));
+    $('mood-list').innerHTML=moodLog.slice(0,14).map(x=>'<div>'+x.d+' '+x.m+' '+(x.n?x.n.replace(/</g,'&lt;'):'')+'</div>').join('')||'<span style="opacity:.6">还没有记录，今天记第一条吧</span>';}
+  showMoods();
+  $('mood-save').addEventListener('click',e=>{const d=new Date();moodLog.unshift({d:(d.getMonth()+1)+'.'+d.getDate(),m:selMood,n:$('mood-note').value.trim()});store.set('moodLog',moodLog);$('mood-note').value='';showMoods();burst(e.clientX,e.clientY,8);});
+  // 星空
+  (function(){const cv=$('star-canvas'),ctx=cv.getContext('2d');let stars=store.get('stars',null);
+    if(!stars){stars=Array.from({length:90},()=>({x:Math.random()*640,y:Math.random()*380,r:Math.random()*1.8+.6}));store.set('stars',stars);}
+    function draw(){ctx.clearRect(0,0,640,420);stars.forEach(st=>{ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,7);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();});
+      ctx.beginPath();ctx.arc(540,80,34,0,7);ctx.fillStyle='#ffe9a8';ctx.fill();ctx.beginPath();ctx.arc(522,68,30,0,7);ctx.fillStyle='#2a1745';ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('妍妍的星空 ✨',320,400);}
+    draw();
+    cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)*640/r.width,y=(e.clientY-r.top)*420/r.height;
+      stars.push({x,y,r:2.6});store.set('stars',stars.slice(-220));draw();$('star-msg').textContent=pick(['愿望被星星收下啦✨','这颗星星以后就叫妍妍','蛋蛋陪你一起等愿望实现','星星说：你们会长长久久']);burst(e.clientX,e.clientY,6);});})();
+  // 氛围音 WebAudio
+  let audioCtx=null,musicTimer=null,musicOn=false;
+  $('music-btn').addEventListener('click',()=>{if(musicOn){clearInterval(musicTimer);musicOn=false;$('music-btn').textContent='播放氛围音';$('music-box').textContent='🎹';return;}
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();
+    const notes=[523.25,587.33,659.25,783.99,880,783.99,659.25,587.33];let i=0;
+    const play=()=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];
+      g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(.12,audioCtx.currentTime+.15);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+1.8);
+      o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.9);$('music-box').textContent=pick(['🎵','🎶','🌙','💗']);};
+    play();musicTimer=setInterval(play,1400);musicOn=true;$('music-btn').textContent='停下氛围音';});
+  // 深呼吸
+  let breathTimer=null;
+  $('breath-btn').addEventListener('click',()=>{if(breathTimer){clearInterval(breathTimer);breathTimer=null;$('breath-btn').textContent='开始呼吸练习';$('breath-ball').textContent='准备';$('breath-ball').style.transform='scale(1)';return;}
+    let phase=0;const step=()=>{phase++;const ball=$('breath-ball');if(phase%2){ball.style.transform='scale(1.45)';ball.textContent='吸气';$('breath-msg').textContent='慢慢吸气，想想开心的事';}else{ball.style.transform='scale(1)';ball.textContent='呼气';$('breath-msg').textContent='慢慢呼气，把烦恼吹走';}};
+    step();breathTimer=setInterval(step,4000);$('breath-btn').textContent='停下练习';});
+  // 秒数倒计时
+  function countTick(){const now=new Date();const targets=[];
+    let anniv=new Date(now.getFullYear(),7,27);if(anniv<=now)anniv=new Date(now.getFullYear()+1,7,27);targets.push(['🥚❤ 下一个纪念日 8.27',anniv]);
+    let birth=new Date(now.getFullYear(),8,21);if(birth<=now)birth=new Date(now.getFullYear()+1,8,21);targets.push(['🎂 妍妍生日 9.21',birth]);
+    let val=new Date(now.getFullYear(),1,14);if(val<=now)val=new Date(now.getFullYear()+1,1,14);targets.push(['💘 情人节 2.14',val]);
+    let d520=new Date(now.getFullYear(),4,20);if(d520<=now)d520=new Date(now.getFullYear()+1,4,20);targets.push(['💗 520',d520]);
+    $('count-list').innerHTML=targets.map(([n,d])=>{const sec=Math.floor((d-now)/1000);return '<div>'+n+'<br><b style="color:#e0447c;font-size:1.3rem">'+sec.toLocaleString()+' 秒</b> <span style="opacity:.6">（'+Math.ceil(sec/86400)+' 天）</span></div>';}).join('');}
+  countTick();setInterval(countTick,1000);
+  // 爱心雨
+  $('hearts-btn').addEventListener('click',()=>{let n=0;const t=setInterval(()=>{burst(Math.random()*innerWidth,innerHeight*.75,6);if(++n>18)clearInterval(t);},220);});
+
+
+  // 主页直接玩
+  (function(){const hm=$('home-miss-num');const sync=()=>hm.textContent='×'+miss;sync();
+    $('home-miss').addEventListener('click',e=>{miss++;store.set('miss',miss);showMiss();sync();$('home-play-msg').textContent='想念已送达，蛋蛋收到啦💗';burst(e.clientX,e.clientY,14);});
+    $('home-praise').addEventListener('click',e=>{$('home-play-msg').textContent=pick(praiseA)+pick(praiseB)+pick(praiseC);burst(e.clientX,e.clientY,8);});
+    $('home-hearts').addEventListener('click',()=>{let n=0;const t=setInterval(()=>{burst(Math.random()*innerWidth,innerHeight*.75,6);if(++n>14)clearInterval(t);},220);});
+    $('home-fortune').addEventListener('click',e=>{$('home-play-msg').textContent=pick(fortunes);burst(e.clientX,e.clientY,10);});
   })();
 
   fetch('/api/hello').then(r => r.json()).then(d => {
