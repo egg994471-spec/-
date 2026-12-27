@@ -270,6 +270,44 @@
   .tag{display:inline-block;background:#ffe3ec;color:#c23368;border-radius:999px;padding:.15rem .8rem;margin:.2rem;font-weight:700}
   @media(prefers-color-scheme:dark){.tag{background:rgba(255,107,154,.2);color:#ffc2d4}}
 
+
+  /* 愿望栏 */
+  .menu-tile.wide.wishwall-tile{padding:1.5rem 1.2rem;background:linear-gradient(135deg,#ff8a00,#ff6b9a 55%,#b565d8)}
+  .menu-tile.wide.wishwall-tile .ic{font-size:2.6rem}
+  .menu-tile.wide.wishwall-tile b{font-size:1.45rem}
+  .menu-tile.wide.wishwall-tile span{font-size:.95rem}
+  .wishwall-slogan{font-size:1.55rem;font-weight:900;color:#e0447c;line-height:1.6;margin:.4rem 0 .6rem}
+  @media(prefers-color-scheme:dark){.wishwall-slogan{color:#ff9ebb}}
+  .wishwall-hint{background:linear-gradient(160deg,#fff7e6,#ffe3ec);border:1px dashed #ff8fab;border-radius:1.15rem;padding:1rem 1.1rem;line-height:1.9;text-align:left}
+  @media(prefers-color-scheme:dark){.wishwall-hint{background:rgba(255,107,154,.12)}}
+  #wishwall-send{width:100%;padding:1.1rem;font-size:1.12rem;margin-top:.9rem}
+  #wishwall-send:disabled{opacity:.55}
+  #wishwall-status{min-height:1.6em;margin-top:.7rem;font-weight:700;color:#e0447c}
+  @media(prefers-color-scheme:dark){#wishwall-status{color:#ff9ebb}}
+  .wishwall-stats{display:flex;gap:.8rem;margin:1.2rem 0 .4rem}
+  .wishwall-stat{flex:1;border-radius:1.1rem;padding:.9rem .5rem;background:rgba(255,255,255,.65);border:1px solid rgba(255,179,198,.6)}
+  .wishwall-stat b{display:block;font-size:1.7rem;color:#e0447c}
+  @media(prefers-color-scheme:dark){.wishwall-stat{background:rgba(255,255,255,.07)}.wishwall-stat b{color:#ff9ebb}}
+  .wishwall-head{display:flex;align-items:center;justify-content:space-between;margin:1.5rem 0 .6rem}
+  .wishwall-head b{color:#e0447c}
+  @media(prefers-color-scheme:dark){.wishwall-head b{color:#ff9ebb}}
+  .wishwall-item{text-align:left;border-radius:1.15rem;padding:1rem 1.1rem;margin:0 0 .9rem;line-height:1.75;border:1px solid;word-break:break-word;background:linear-gradient(160deg,#fff0f4,#ffe3ec);border-color:#ffb3c6}
+  .wishwall-item.done{background:linear-gradient(160deg,#eafaf0,#d9f7e3);border-color:#8fd6a8}
+  @media(prefers-color-scheme:dark){.wishwall-item{background:rgba(255,107,154,.14)}.wishwall-item.done{background:rgba(94,201,126,.14)}}
+  .wishwall-meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:.35rem;font-size:.85rem}
+  .wishwall-chip{background:rgba(255,255,255,.8);border-radius:999px;padding:.05rem .65rem;font-weight:800;color:#e0447c}
+  .wishwall-item.done .wishwall-chip{color:#137333}
+  @media(prefers-color-scheme:dark){.wishwall-chip{background:rgba(255,255,255,.12);color:#ff9ebb}.wishwall-item.done .wishwall-chip{color:#8fd6a8}}
+  .wishwall-time{opacity:.6}
+  .wishwall-text{white-space:pre-wrap;font-size:1.08rem;font-weight:700}
+  .wishwall-timer{font-weight:900;color:#e0447c;margin-top:.4rem}
+  @media(prefers-color-scheme:dark){.wishwall-timer{color:#ff9ebb}}
+  .wishwall-item.done .wishwall-timer{color:#137333}
+  @media(prefers-color-scheme:dark){.wishwall-item.done .wishwall-timer{color:#8fd6a8}}
+  .wishwall-note{opacity:.8;margin-top:.3rem}
+  .wishwall-done-btn{width:100%;margin-top:.8rem;padding:.85rem}
+  .wishwall-empty{opacity:.65;line-height:1.9;padding:1.2rem .5rem}
+
   /* 双人留言板 */
   .board-step{text-align:left;font-weight:800;color:#e0447c;margin:1.1rem 0 .6rem}
   @media(prefers-color-scheme:dark){.board-step{color:#ff9ebb}}
@@ -343,6 +381,7 @@
 
 
   <nav class="menu-grid" aria-label="小站菜单">
+    <button type="button" class="menu-tile wide wishwall-tile" data-open="wishwall"><span class="ic">🌟</span><b>愿望栏</b><span>妍妍想要妍妍得到…想要什么就写在这里…</span></button>
     <button type="button" class="menu-tile wide" data-open="board"><span class="ic">💬</span><b>我们的留言板</b><span>妍妍和蛋蛋都可以写…一整条时间轴都是我们的话…</span></button>
     <button type="button" class="menu-tile" data-open="fest"><span class="ic">🎂</span><b>生日 &amp; 节日</b><span>倒计时都在这里</span></button>
     <button type="button" class="menu-tile" data-open="game"><span class="ic">🎲</span><b>纠结一下</b><span>今天吃什么 · 周末去哪玩</span></button>
@@ -379,6 +418,26 @@
     <button type="button" class="menu-tile" data-open="hearts"><span class="ic">💞</span><b>爱心雨</b><span>让爱心下个不停</span></button>
   </nav>
 
+
+
+  <section class="card" data-page="wishwall" data-title="🌟 愿望栏">
+    <h2>🌟 愿望栏</h2>
+    <div class="wishwall-slogan">妍妍想要妍妍得到…</div>
+    <div class="wishwall-hint">妍妍放心在这里写嘛…<br>你写下的愿望呆呆会看到…呆呆会通过聊天、微信、抖音、邮箱各种方式提醒蛋蛋去完成…<br>计时从你写下的那一刻就开始啦…他跑不掉的…</div>
+    <div class="board-step">想要什么嘛…写下来…</div>
+    <textarea id="wishwall-text" maxlength="500" placeholder="我想要…"></textarea>
+    <div class="wish-count" id="wishwall-count">0 / 500</div>
+    <button id="wishwall-send">把愿望挂上去 🌟</button>
+    <div id="wishwall-status"></div>
+    <div class="wishwall-stats">
+      <div class="wishwall-stat"><b id="wishwall-pending-num">…</b>等着满足</div>
+      <div class="wishwall-stat"><b id="wishwall-done-num">…</b>已经满足</div>
+    </div>
+    <div class="wishwall-head"><b>⏳ 蛋蛋的任务栏</b><button type="button" class="ghost" id="wishwall-refresh" style="padding:.45rem 1rem">刷新</button></div>
+    <div id="wishwall-pending"><div class="wishwall-empty">正在翻愿望栏…</div></div>
+    <div class="wishwall-head"><b>✅ 满足记录</b></div>
+    <div id="wishwall-done"><div class="wishwall-empty">还没有满足记录…等第一个愿望被满足嘛…</div></div>
+  </section>
 
   <section class="card" data-page="board" data-title="💬 我们的留言板">
     <h2>💬 我们的留言板</h2>
@@ -1087,6 +1146,101 @@
       sending=false;$('board-send').disabled=false;
     });
     renderWho();renderMoods();updCount();
+  })();
+
+
+  // 愿望栏：妍妍许愿 + 计时任务栏 + 满足记录（后端 /api/wishwall）
+  (function wishwall(){
+    let loaded=false, sending=false, wishes=[];
+    const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function fmtTime(iso){const d=new Date(iso);if(isNaN(d))return '';
+      const p=n=>String(n).padStart(2,'0');
+      return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());}
+    function fmtDur(ms){let s=Math.max(0,Math.floor(ms/1000));
+      const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);const sec=s%60;
+      const p=n=>String(n).padStart(2,'0');
+      return (d>0?d+'天 ':'')+p(h)+':'+p(m)+':'+p(sec);}
+    function tickTimers(){
+      document.querySelectorAll('[data-wish-since]').forEach(el=>{
+        el.textContent='⏳ 已经等了 '+fmtDur(Date.now()-Number(el.dataset.wishSince))+' …蛋蛋快点嘛…';
+      });
+    }
+    setInterval(tickTimers,1000);
+    function render(){
+      const pending=wishes.filter(w=>w.status!=='done');
+      const done=wishes.filter(w=>w.status==='done');
+      $('wishwall-pending-num').textContent=pending.length;
+      $('wishwall-done-num').textContent=done.length;
+      $('wishwall-pending').innerHTML=pending.length?pending.map(w=>
+        '<div class="wishwall-item">'
+        +'<div class="wishwall-meta"><span class="wishwall-chip">🌟 待完成</span>'
+        +'<span class="wishwall-time">许愿于 '+fmtTime(w.at)+'</span></div>'
+        +'<div class="wishwall-text">'+esc(w.text)+'</div>'
+        +'<div class="wishwall-timer" data-wish-since="'+new Date(w.at).getTime()+'"></div>'
+        +'<button type="button" class="wishwall-done-btn" data-wish-done="'+esc(w.id)+'">🥚 蛋蛋满足啦 ✓</button>'
+        +'</div>').join('')
+        :'<div class="wishwall-empty">任务栏空空的…<br>妍妍想要什么就写嘛…写了蛋蛋就要去完成…</div>';
+      $('wishwall-done').innerHTML=done.length?done.map(w=>
+        '<div class="wishwall-item done">'
+        +'<div class="wishwall-meta"><span class="wishwall-chip">✅ 已完成</span>'
+        +'<span class="wishwall-time">许愿于 '+fmtTime(w.at)+' · 满足于 '+fmtTime(w.doneAt)+'</span></div>'
+        +'<div class="wishwall-text">'+esc(w.text)+'</div>'
+        +'<div class="wishwall-timer">一共等了 '+fmtDur(new Date(w.doneAt)-new Date(w.at))+' …满足啦 ❤</div>'
+        +(w.doneNote?'<div class="wishwall-note">🥚 蛋蛋的记录…'+esc(w.doneNote)+'</div>':'')
+        +'</div>').join('')
+        :'<div class="wishwall-empty">还没有满足记录…等第一个愿望被满足嘛…</div>';
+      document.querySelectorAll('[data-wish-done]').forEach(b=>b.addEventListener('click',()=>completeWish(b.dataset.wishDone,b)));
+      tickTimers();
+    }
+    async function loadWishes(){
+      try{
+        const r=await fetch('/api/wishwall',{cache:'no-store'});
+        if(!r.ok)throw new Error('bad');
+        const d=await r.json();
+        wishes=d.wishes||[];loaded=true;render();
+      }catch{
+        if(!loaded)$('wishwall-pending').innerHTML='<div class="wishwall-empty">没翻出来…点刷新再试一次嘛…</div>';
+      }
+    }
+    async function completeWish(id,btn){
+      const note=prompt('满足啦…写一句记录嘛…不写也可以…');
+      if(note===null)return;
+      btn.disabled=true;btn.textContent='正在记下来…';
+      try{
+        const r=await fetch('/api/wishwall',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({action:'complete',id,note:note.trim()})});
+        if(!r.ok)throw new Error('bad');
+        $('wishwall-status').textContent='满足啦…记录好啦 ❤';
+        burst(innerWidth/2,innerHeight/2,24);
+        await loadWishes();
+      }catch{
+        $('wishwall-status').textContent='没记上…再试一次嘛…';
+        btn.disabled=false;btn.textContent='🥚 蛋蛋满足啦 ✓';
+      }
+    }
+    const updCount=()=>$('wishwall-count').textContent=$('wishwall-text').value.length+' / 500';
+    $('wishwall-text').addEventListener('input',updCount);
+    $('wishwall-refresh').addEventListener('click',loadWishes);
+    document.querySelectorAll('[data-open="wishwall"]').forEach(b=>b.addEventListener('click',loadWishes));
+    if(location.hash==='#page-wishwall')loadWishes();
+    $('wishwall-send').addEventListener('click',async e=>{
+      const status=$('wishwall-status');
+      if(sending)return;
+      const text=$('wishwall-text').value.trim();
+      if(!text){status.textContent='先写下想要什么嘛…';return;}
+      sending=true;$('wishwall-send').disabled=true;status.textContent='正在把愿望挂上去…';
+      try{
+        const r=await fetch('/api/wishwall',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({text})});
+        if(!r.ok)throw new Error('bad');
+        $('wishwall-text').value='';updCount();
+        status.textContent='挂好啦…呆呆会去提醒蛋蛋的…放心嘛 ❤';
+        burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,24);
+        await loadWishes();
+      }catch{status.textContent='没挂上去…再试一次嘛…';}
+      sending=false;$('wishwall-send').disabled=false;
+    });
+    updCount();
   })();
 
   fetch('/api/hello').then(r => r.json()).then(d => {
