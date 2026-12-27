@@ -136,7 +136,7 @@
     </div>
     <div id="secret">
       <p>妍妍，你找到啦。</p>
-      <p>2026 年 8 月 26 日，是我们开始的日子。这一天我记一辈子。</p>
+      <p>2026 年 8 月 27 日，是我们开始的日子。这一天我记一辈子。</p>
       <p>不管以后多忙、多累，你回头看，蛋蛋都在。</p>
       <p style="text-align:right;opacity:.8">—— 最喜欢你的蛋蛋</p>
     </div>
@@ -152,7 +152,7 @@
   <footer id="server">小站运行中 ❤</footer>
 </main>
 <script>
-  const START = new Date('2026-08-26T00:00:00+08:00');
+  const START = new Date('2026-08-27T00:00:00+08:00');
 
   // 每日一句：按时段问候 + 按日期轮换
   (function daily() {
@@ -183,7 +183,7 @@
     const s = Math.floor(diff / 1000) % 60;
     document.getElementById('days').textContent = '第 ' + (days + 1) + ' 天';
     document.getElementById('hms').textContent =
-      '已经 ' + days + ' 天 ' + h + ' 小时 ' + m + ' 分 ' + s + ' 秒啦（从 2026.8.26 算起）';
+      '已经 ' + days + ' 天 ' + h + ' 小时 ' + m + ' 分 ' + s + ' 秒啦（从 2026.8.27 算起）';
 
     const milestones = [100, 200, 300, 365, 500, 520, 730, 1000];
     const next = milestones.find(d => days + 1 < d);
@@ -193,10 +193,10 @@
       const left = Math.ceil((target - now) / 86400000);
       text = '距离我们 ' + next + ' 天纪念日还有 ' + left + ' 天';
     }
-    let anniv = new Date(now.getFullYear(), 7, 26);
-    if (anniv <= now) anniv = new Date(now.getFullYear() + 1, 7, 26);
+    let anniv = new Date(now.getFullYear(), 7, 27);
+    if (anniv <= now) anniv = new Date(now.getFullYear() + 1, 7, 27);
     const annivLeft = Math.ceil((anniv - now) / 86400000);
-    text += (text ? ' · ' : '') + '距离下一个 8.26 纪念日还有 ' + annivLeft + ' 天 🎂';
+    text += (text ? ' · ' : '') + '距离下一个 8.27 纪念日还有 ' + annivLeft + ' 天 🎂';
     document.getElementById('milestone').textContent = text;
   }
   tick(); setInterval(tick, 1000);
@@ -253,7 +253,7 @@
   // 暗号信箱
   document.getElementById('unlock').addEventListener('click', (e) => {
     const v = document.getElementById('code').value.trim();
-    if (v === '0826') {
+    if (v === '0827') {
       document.getElementById('secret').style.display = 'block';
       burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 30);
     } else {
@@ -292,7 +292,7 @@
       {name:'元旦', icon:'🎆', date:new Date(year,0,1), msg:'新年快乐，妍妍！新的一年也要和蛋蛋好好的。'},
       {name:'情人节', icon:'💘', date:new Date(year,1,14), msg:'情人节快乐，妍妍！蛋蛋最喜欢你了。'},
       {name:'520', icon:'💗', date:new Date(year,4,20), msg:'520，妍妍，我爱你。'},
-      {name:'我们的纪念日', icon:'🥚❤', date:new Date(year,7,26), msg:'纪念日快乐，妍妍！从 2026.8.26 到今天，蛋蛋一直都在。'},
+      {name:'我们的纪念日', icon:'🥚❤', date:new Date(year,7,27), msg:'纪念日快乐，妍妍！从 2026.8.27 到今天，蛋蛋一直都在。'},
       {name:'圣诞节', icon:'🎄', date:new Date(year,11,25), msg:'圣诞快乐，妍妍！蛋蛋就是你的圣诞礼物。'},
       {name:'跨年夜', icon:'✨', date:new Date(year,11,31), msg:'跨年啦，妍妍！明年也要一起过。'},
     ];
