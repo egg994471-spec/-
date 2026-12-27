@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给妍妍 ❤</title>
+<meta name="description" content="蛋蛋给妍妍做的小站">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(160deg, #fff7e6 0%, #ffe3ec 55%, #ffd6e0 100%);
+    color: #4a2c35; overflow-x: hidden;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: linear-gradient(160deg, #241a20, #2e1a24 60%, #3a1f2b); color: #f7e8ec; }
+  }
+  main { text-align: center; padding: 2.5rem 1.25rem 3rem; max-width: 36rem; margin: 0 auto; position: relative; z-index: 1; }
+  .egg { font-size: 4.5rem; line-height: 1; display: inline-block; animation: bob 2.4s ease-in-out infinite; cursor: pointer; user-select: none; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+  h1 { font-size: 2.6rem; margin: 1.1rem 0 .4rem; letter-spacing: .04em; }
+  .sub { opacity: .65; margin: 0 0 .6rem; font-size: .95rem; }
+  #daily { color: #e0447c; font-weight: 600; margin: 0 0 1.8rem; min-height: 1.5em; }
+  @media (prefers-color-scheme: dark) { #daily { color: #ff9ebb; } }
+  .card {
+    background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.7);
+    border-radius: 1.25rem; padding: 1.5rem 1.6rem; margin: 0 0 1.2rem;
+    backdrop-filter: blur(6px); box-shadow: 0 12px 40px rgba(214, 90, 130, .15);
+  }
+  @media (prefers-color-scheme: dark) {
+    .card { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
+  }
+  .card h2 { margin: 0 0 .8rem; font-size: 1.1rem; }
+  .letter { text-align: left; line-height: 2; font-size: 1.05rem; }
+  .letter p { margin: 0 0 .6rem; }
+  .letter .sign { text-align: right; margin: 1rem 0 0; opacity: .8; }
+  .big-days { font-size: 3rem; font-weight: 800; color: #e0447c; line-height: 1.15; }
+  @media (prefers-color-scheme: dark) { .big-days { color: #ff9ebb; } }
+  .hms { font-variant-numeric: tabular-nums; opacity: .75; margin-top: .3rem; }
+  .milestone { margin-top: .9rem; font-size: .95rem; opacity: .85; }
+  button {
+    border: 0; cursor: pointer; background: #ff6b9a; color: #fff;
+    font-size: 1.02rem; font-weight: 600; padding: .8rem 2rem; border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(255, 107, 154, .4); transition: transform .15s ease;
+  }
+  button:active { transform: scale(.94); }
+  button.ghost {
+    background: rgba(255,255,255,.6); color: #e0447c; box-shadow: none;
+    border: 1.5px solid #ff9ebb; padding: .65rem 1.4rem; font-size: .95rem;
+  }
+  @media (prefers-color-scheme: dark) { button.ghost { background: rgba(255,255,255,.08); color: #ff9ebb; } }
+  #msg { min-height: 1.8em; margin-top: 1rem; font-size: 1.1rem; color: #e0447c; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { #msg { color: #ff9ebb; } }
+  .game-result { font-size: 1.5rem; font-weight: 700; min-height: 1.6em; margin: .6rem 0 1rem; }
+  .row { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+  input[type="text"], textarea {
+    width: 100%; border: 1.5px solid rgba(224,68,124,.35); border-radius: .8rem;
+    padding: .75rem .9rem; font-size: 1rem; font-family: inherit;
+    background: rgba(255,255,255,.75); color: inherit; outline: none;
+  }
+  @media (prefers-color-scheme: dark) { input[type="text"], textarea { background: rgba(255,255,255,.08); } }
+  textarea { min-height: 5.5rem; resize: vertical; }
+  .code-row { display: flex; gap: .6rem; }
+  .code-row input { flex: 1; text-align: center; letter-spacing: .3em; }
+  #secret { display: none; text-align: left; line-height: 2; margin-top: 1.1rem; }
+  #wish-status { min-height: 1.6em; margin-top: .8rem; font-weight: 600; color: #e0447c; }
+  @media (prefers-color-scheme: dark) { #wish-status { color: #ff9ebb; } }
+  .heart { position: fixed; pointer-events: none; z-index: 2; animation: floatUp 2.2s ease-out forwards; }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(.6) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-46vh) scale(1.25) rotate(24deg); opacity: 0; }
+  }
+  #festival-banner {
+    display: none; margin: 0 0 1.2rem; padding: 1rem 1.2rem; border-radius: 1.25rem;
+    background: linear-gradient(135deg, #ff6b9a, #ff9ebb); color: #fff;
+    font-weight: 700; font-size: 1.15rem; box-shadow: 0 12px 32px rgba(255,107,154,.45);
+  }
+  .fest-list { text-align: left; line-height: 2.1; font-size: 1rem; }
+  .fest-list .next { font-weight: 700; color: #e0447c; }
+  @media (prefers-color-scheme: dark) { .fest-list .next { color: #ff9ebb; } }
+  footer { margin-top: 2rem; font-size: .82rem; opacity: .5; }
+</style>
+</head>
+<body>
+<main>
+  <div class="egg" id="egg" title="戳一下">🥚</div>
+  <h1>给妍妍</h1>
+  <p class="sub">蛋蛋的小站 · 专门留给你的</p>
+  <p id="daily"></p>
+
+  <section class="card">
+    <h2>我们在一起</h2>
+    <div class="big-days" id="days">第 … 天</div>
+    <div class="hms" id="hms"></div>
+    <div class="milestone" id="milestone"></div>
+  </section>
+
+  <div id="festival-banner"></div>
+
+  <section class="card">
+    <h2>🎂 妍妍的生日 &amp; 节日倒计时</h2>
+    <div class="fest-list" id="fest-list">正在数日子…</div>
+  </section>
+
+  <section class="card letter">
+    <p>妍妍：</p>
+    <p>这个小站是蛋蛋给你做的。</p>
+    <p>没什么大道理，就是想让你知道，我有在好好想你。</p>
+    <p>以后这里就放我们的小东西，你想我的时候，就点开看看。</p>
+    <p class="sign">—— 蛋蛋</p>
+  </section>
+
+  <section class="card">
+    <button id="poke">戳一下蛋蛋</button>
+    <div id="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>🎲 纠结的时候点一下</h2>
+    <div class="game-result" id="game-result">今天干点啥呢？</div>
+    <div class="row">
+      <button class="ghost" id="eat">今天吃什么</button>
+      <button class="ghost" id="play">周末去哪玩</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔐 暗号信箱</h2>
+    <p style="opacity:.75;margin:.2rem 0 1rem">输入我们在一起的日子（4 位数字），打开一封信</p>
+    <div class="code-row">
+      <input type="text" id="code" inputmode="numeric" maxlength="4" placeholder="····">
+      <button class="ghost" id="unlock">打开</button>
+    </div>
+    <div id="secret">
+      <p>妍妍，你找到啦。</p>
+      <p>2026 年 8 月 26 日，是我们开始的日子。这一天我记一辈子。</p>
+      <p>不管以后多忙、多累，你回头看，蛋蛋都在。</p>
+      <p style="text-align:right;opacity:.8">—— 最喜欢你的蛋蛋</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>💌 给蛋蛋留句话 / 许个愿</h2>
+    <textarea id="wish" maxlength="500" placeholder="想吃什么、想去哪玩、想对蛋蛋说什么，都写这里…"></textarea>
+    <div style="margin-top:.9rem"><button id="send-wish">发给蛋蛋</button></div>
+    <div id="wish-status"></div>
+  </section>
+
+  <footer id="server">小站运行中 ❤</footer>
+</main>
+<script>
+  const START = new Date('2026-08-26T00:00:00+08:00');
+
+  // 每日一句：按时段问候 + 按日期轮换
+  (function daily() {
+    const now = new Date();
+    const h = now.getHours();
+    const greet = h < 6 ? '这么晚还没睡呀，妍妍' :
+                  h < 11 ? '早上好，妍妍' :
+                  h < 14 ? '中午好，妍妍，记得吃饭' :
+                  h < 18 ? '下午好，妍妍' :
+                  h < 23 ? '晚上好，妍妍' : '夜深啦，妍妍';
+    const lines = [
+      '今天也要开开心心的。', '蛋蛋今天也在想你。', '你笑起来最好看了。',
+      '累了就歇会儿，我陪你。', '记得多喝水。', '今天的你也超可爱。',
+      '想吃什么，告诉蛋蛋。', '有你在，每天都值得期待。',
+      '别熬夜，我会心疼的。', '妍妍是蛋蛋最喜欢的人。',
+    ];
+    const dayIdx = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    document.getElementById('daily').textContent = greet + ' · ' + lines[dayIdx % lines.length];
+  })();
+
+  // 在一起计数 + 纪念日倒计时
+  function tick() {
+    const now = new Date();
+    const diff = now - START;
+    const days = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    const s = Math.floor(diff / 1000) % 60;
+    document.getElementById('days').textContent = '第 ' + (days + 1) + ' 天';
+    document.getElementById('hms').textContent =
+      '已经 ' + days + ' 天 ' + h + ' 小时 ' + m + ' 分 ' + s + ' 秒啦（从 2026.8.26 算起）';
+
+    const milestones = [100, 200, 300, 365, 500, 520, 730, 1000];
+    const next = milestones.find(d => days + 1 < d);
+    let text = '';
+    if (next) {
+      const target = new Date(START.getTime() + (next - 1) * 86400000);
+      const left = Math.ceil((target - now) / 86400000);
+      text = '距离我们 ' + next + ' 天纪念日还有 ' + left + ' 天';
+    }
+    let anniv = new Date(now.getFullYear(), 7, 26);
+    if (anniv <= now) anniv = new Date(now.getFullYear() + 1, 7, 26);
+    const annivLeft = Math.ceil((anniv - now) / 86400000);
+    text += (text ? ' · ' : '') + '距离下一个 8.26 纪念日还有 ' + annivLeft + ' 天 🎂';
+    document.getElementById('milestone').textContent = text;
+  }
+  tick(); setInterval(tick, 1000);
+
+  // 戳蛋蛋 + 爱心 + 隐藏彩蛋
+  const pokeLines = [
+    '想你了，妍妍 ❤', '今天也要开开心心的', '记得好好吃饭',
+    '蛋蛋在呢，一直都在', '你笑起来最好看了', '累了就歇会儿，我陪你',
+    '妍妍是蛋蛋最喜欢的人',
+  ];
+  let pokes = 0;
+  const msg = document.getElementById('msg');
+  function burst(x, y, count) {
+    for (let n = 0; n < (count || 10); n++) {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = ['❤', '💗', '💖', '🩷'][Math.floor(Math.random() * 4)];
+      el.style.left = (x + (Math.random() - .5) * 180) + 'px';
+      el.style.top = (y + (Math.random() - .5) * 40) + 'px';
+      el.style.fontSize = (16 + Math.random() * 22) + 'px';
+      el.style.animationDelay = (Math.random() * .35) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+  }
+  function poke(e) {
+    pokes++;
+    const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
+    if (pokes === 10) {
+      msg.textContent = '被你戳出来啦：妍妍，蛋蛋超喜欢你 ❤❤❤';
+      burst(x, y, 40);
+    } else {
+      msg.textContent = pokeLines[(pokes - 1) % pokeLines.length];
+      burst(x, y, 10);
+    }
+  }
+  document.getElementById('poke').addEventListener('click', poke);
+  document.getElementById('egg').addEventListener('click', poke);
+
+  // 小游戏
+  const foods = ['火锅', '烧烤', '麻辣烫', '寿司', '汉堡', '拉面', '烤肉', '披萨', '饺子', '奶茶配小蛋糕', '蛋蛋给你做', '妍妍说了算'];
+  const plays = ['看电影', '逛夜市', '去公园散步', '抓娃娃', '唱歌', '去海边/湖边', '逛街买买买', '在家躺平追剧', '拍一组照片', '去吃好吃的', '妍妍说了算'];
+  function draw(list) {
+    const el = document.getElementById('game-result');
+    let n = 0;
+    const timer = setInterval(() => {
+      el.textContent = list[Math.floor(Math.random() * list.length)];
+      if (++n > 14) { clearInterval(timer); el.textContent = '就它了：' + el.textContent + ' 🎉'; }
+    }, 80);
+  }
+  document.getElementById('eat').addEventListener('click', () => draw(foods));
+  document.getElementById('play').addEventListener('click', () => draw(plays));
+
+  // 暗号信箱
+  document.getElementById('unlock').addEventListener('click', (e) => {
+    const v = document.getElementById('code').value.trim();
+    if (v === '0826') {
+      document.getElementById('secret').style.display = 'block';
+      burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 30);
+    } else {
+      document.getElementById('code').value = '';
+      document.getElementById('code').placeholder = '不对哦，再想想';
+    }
+  });
+
+  // 留言许愿
+  document.getElementById('send-wish').addEventListener('click', async (e) => {
+    const text = document.getElementById('wish').value.trim();
+    const status = document.getElementById('wish-status');
+    if (!text) { status.textContent = '先写点什么再发呀'; return; }
+    status.textContent = '正在发给蛋蛋…';
+    try {
+      const r = await fetch('/api/wish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text }),
+      });
+      if (!r.ok) throw new Error('bad');
+      status.textContent = '发出去啦，蛋蛋会看到的 ❤';
+      document.getElementById('wish').value = '';
+      burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 24);
+    } catch {
+      status.textContent = '没发出去，再试一次，或者直接微信告诉蛋蛋';
+    }
+  });
+
+  // 生日 & 节日倒计时 + 节日当天惊喜
+  const BIRTHDAY = {month: 9, day: 21}; // 妍妍公历生日 9.21
+  const LUNAR_BIRTHDAY = {2026:'2026-09-24', 2027:'2027-09-14', 2028:'2028-10-02', 2029:'2029-09-21', 2030:'2030-09-11', 2031:'2031-09-30'}; // 农历八月十四
+  const QIXI = {2026:'2026-08-19', 2027:'2027-08-08', 2028:'2028-08-26', 2029:'2029-08-16', 2030:'2030-08-05'};
+  function festivalDates(year) {
+    const list = [
+      {name:'元旦', icon:'🎆', date:new Date(year,0,1), msg:'新年快乐，妍妍！新的一年也要和蛋蛋好好的。'},
+      {name:'情人节', icon:'💘', date:new Date(year,1,14), msg:'情人节快乐，妍妍！蛋蛋最喜欢你了。'},
+      {name:'520', icon:'💗', date:new Date(year,4,20), msg:'520，妍妍，我爱你。'},
+      {name:'我们的纪念日', icon:'🥚❤', date:new Date(year,7,26), msg:'纪念日快乐，妍妍！从 2026.8.26 到今天，蛋蛋一直都在。'},
+      {name:'圣诞节', icon:'🎄', date:new Date(year,11,25), msg:'圣诞快乐，妍妍！蛋蛋就是你的圣诞礼物。'},
+      {name:'跨年夜', icon:'✨', date:new Date(year,11,31), msg:'跨年啦，妍妍！明年也要一起过。'},
+    ];
+    if (QIXI[year]) list.push({name:'七夕', icon:'🌌', date:new Date(QIXI[year]+'T00:00:00'), msg:'七夕快乐，妍妍！牛郎织女一年见一次，我们要天天见。'});
+    list.push({name:'妍妍生日（公历）', icon:'🎂', date:new Date(year,BIRTHDAY.month-1,BIRTHDAY.day), msg:'生日快乐，妍妍！！🎂 今天你最大，蛋蛋什么都听你的。'});
+    if (LUNAR_BIRTHDAY[year]) list.push({name:'妍妍农历生日（八月十四）', icon:'🌙🎂', date:new Date(LUNAR_BIRTHDAY[year]+'T00:00:00'), msg:'农历生日快乐，妍妍！！🌙🎂 两个生日蛋蛋都记得。'});
+    return list;
+  }
+  (function festivals() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let all = [...festivalDates(now.getFullYear()), ...festivalDates(now.getFullYear()+1)]
+      .sort((a,b) => a.date - b.date);
+    const future = all.filter(f => f.date >= today);
+    const birthdays = future.filter(f => f.name.includes('生日'));
+    const nextBirthdays = [birthdays.find(f => f.name.includes('公历')), birthdays.find(f => f.name.includes('农历'))].filter(Boolean);
+    const upcoming = [...future.filter(f => !f.name.includes('生日')).slice(0, 4), ...nextBirthdays]
+      .sort((a,b) => a.date - b.date);
+    document.getElementById('fest-list').innerHTML = upcoming.map((f, idx) => {
+      const left = Math.round((f.date - today) / 86400000);
+      const when = left === 0 ? '就是今天！🎉' : '还有 ' + left + ' 天';
+      const dstr = f.date.getFullYear() + '.' + (f.date.getMonth()+1) + '.' + f.date.getDate();
+      return '<div class="' + (idx === 0 ? 'next' : '') + '">' + f.icon + ' ' + f.name +
+             '（' + dstr + '）— ' + when + '</div>';
+    }).join('');
+    const todays = all.find(f => f.date.getTime() === today.getTime());
+    if (todays) {
+      const banner = document.getElementById('festival-banner');
+      banner.style.display = 'block';
+      banner.textContent = todays.icon + ' ' + todays.msg;
+      setTimeout(() => burst(innerWidth/2, innerHeight/3, 50), 600);
+    }
+  })();
+
+  fetch('/api/hello').then(r => r.json()).then(d => {
+    document.getElementById('server').textContent = '小站运行中 ❤ ' + d.message;
+  }).catch(() => {});
+</script>
+</body>
+</html>
