@@ -193,6 +193,41 @@
   .letter-page .love-body { max-height:none; overflow:visible; }
   .letter-back-bottom { display:block; margin:1.4rem auto .4rem; }
   body.letter-open { overflow:hidden; }
+
+  /* 二级界面菜单与通用子页 */
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:0 0 1.2rem;text-align:left}
+  .menu-tile{border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.6);backdrop-filter:blur(6px);
+    border-radius:1.25rem;padding:1.05rem 1rem;cursor:pointer;box-shadow:0 10px 30px rgba(214,90,130,.14);
+    color:inherit;font:inherit;text-align:left;transition:transform .15s ease}
+  .menu-tile:active{transform:scale(.96)}
+  .menu-tile .ic{font-size:1.9rem;display:block;margin-bottom:.45rem}
+  .menu-tile b{display:block;font-size:1.02rem;margin-bottom:.2rem}
+  .menu-tile span{font-size:.82rem;opacity:.65;line-height:1.45;display:block}
+  .menu-tile.wide{grid-column:1/-1;background:linear-gradient(135deg,#ff6b9a,#ff8fab 55%,#ffb3c6);color:#fff}
+  .menu-tile.wide span{opacity:.9}
+  @media(prefers-color-scheme:dark){.menu-tile{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}}
+  .subpage .card{margin:0}
+  .subpage .fest-list{display:grid;gap:.65rem;line-height:1.5}
+  .subpage .fest-list div{background:rgba(255,255,255,.65);border:1px solid rgba(255,179,198,.55);
+    border-radius:1rem;padding:.85rem 1rem}
+  .subpage .fest-list div.next{background:linear-gradient(135deg,#ffe3ec,#fff0f4);border-color:#ff8fab}
+  @media(prefers-color-scheme:dark){.subpage .fest-list div{background:rgba(255,255,255,.06)}
+    .subpage .fest-list div.next{background:rgba(255,107,154,.16)}}
+  .subpage .game-result{font-size:2rem;padding:1.6rem .6rem;border-radius:1.25rem;margin:.4rem 0 1.2rem;
+    background:linear-gradient(160deg,#fff7e6,#ffe3ec);border:1px dashed #ff8fab;color:#e0447c}
+  @media(prefers-color-scheme:dark){.subpage .game-result{background:rgba(255,107,154,.12);color:#ff9ebb}}
+  .subpage .row button{flex:1;padding:1rem .6rem}
+  .subpage #poke{width:100%;padding:1.2rem;font-size:1.15rem}
+  .subpage #msg{font-size:1.25rem;padding:.6rem}
+  .subpage textarea{min-height:9rem;font-size:1.05rem;line-height:1.7}
+  .subpage #send-wish{width:100%;padding:1rem}
+  .wish-count{text-align:right;font-size:.8rem;opacity:.55;margin-top:.35rem}
+  .subpage .code-row input{font-size:1.5rem;padding:.9rem;letter-spacing:.45em}
+  .subpage #secret{background:linear-gradient(170deg,#fffdf7,#fff0f4);border:1px solid rgba(255,158,187,.6);
+    border-radius:1.15rem;padding:1.2rem 1.25rem;color:#5b3440}
+  @media(prefers-color-scheme:dark){.subpage #secret{background:rgba(255,255,255,.05);color:inherit}}
+  .subpage .letter{font-size:1.08rem}
+  body.subpage-open{overflow:hidden}
   footer { margin-top: 2rem; font-size: .82rem; opacity: .5; }
 </style>
 </head>
@@ -212,12 +247,22 @@
 
   <div id="festival-banner"></div>
 
-  <section class="card">
+  <nav class="menu-grid" aria-label="小站菜单">
+    <button type="button" class="menu-tile wide" data-open="letter"><span class="ic">💌</span><b>表白那天的小作文</b><span>蛋蛋一字一句写给妍妍的话</span></button>
+    <button type="button" class="menu-tile" data-open="fest"><span class="ic">🎂</span><b>生日 &amp; 节日</b><span>倒计时都在这里</span></button>
+    <button type="button" class="menu-tile" data-open="game"><span class="ic">🎲</span><b>纠结一下</b><span>今天吃什么 · 周末去哪玩</span></button>
+    <button type="button" class="menu-tile" data-open="poke"><span class="ic">🥚</span><b>戳一下蛋蛋</b><span>戳出爱心和悄悄话</span></button>
+    <button type="button" class="menu-tile" data-open="code"><span class="ic">🔐</span><b>暗号信箱</b><span>输入我们的日子打开</span></button>
+    <button type="button" class="menu-tile" data-open="wish"><span class="ic">💝</span><b>留言 / 许愿</b><span>想对蛋蛋说什么</span></button>
+    <button type="button" class="menu-tile" data-open="note"><span class="ic">✉️</span><b>小纸条</b><span>蛋蛋留给妍妍的话</span></button>
+  </nav>
+
+  <section class="card" data-page="fest" data-title="🎂 生日 & 节日倒计时">
     <h2>🎂 妍妍的生日 &amp; 节日倒计时</h2>
     <div class="fest-list" id="fest-list">正在数日子…</div>
   </section>
 
-  <section class="card letter">
+  <section class="card letter" data-page="note" data-title="✉️ 小纸条">
     <p>妍妍：</p>
     <p>这个小站是蛋蛋给你做的。</p>
     <p>没什么大道理，就是想让你知道，我有在好好想你。</p>
@@ -226,7 +271,7 @@
   </section>
 
 
-  <section class="card love-letter">
+  <section class="card love-letter" hidden>
     <h2>💌 表白那天的小作文</h2>
     <p class="love-hint">这是蛋蛋表白时写给妍妍的话，原文一字不改放在这里。</p>
     <button type="button" class="love-open-btn" id="open-letter">💌 打开这封信 ❤</button>
@@ -295,12 +340,12 @@
     </div>
   </div>
 
-  <section class="card">
+  <section class="card" data-page="poke" data-title="🥚 戳一下蛋蛋">
     <button id="poke">戳一下蛋蛋</button>
     <div id="msg"></div>
   </section>
 
-  <section class="card">
+  <section class="card" data-page="game" data-title="🎲 纠结的时候点一下">
     <h2>🎲 纠结的时候点一下</h2>
     <div class="game-result" id="game-result">今天干点啥呢？</div>
     <div class="row">
@@ -309,7 +354,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" data-page="code" data-title="🔐 暗号信箱">
     <h2>🔐 暗号信箱</h2>
     <p style="opacity:.75;margin:.2rem 0 1rem">输入我们在一起的日子（4 位数字），打开一封信</p>
     <div class="code-row">
@@ -324,7 +369,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" data-page="wish" data-title="💝 留言 / 许愿">
     <h2>💌 给蛋蛋留句话 / 许个愿</h2>
     <textarea id="wish" maxlength="500" placeholder="想吃什么、想去哪玩、想对蛋蛋说什么，都写这里…"></textarea>
     <div style="margin-top:.9rem"><button id="send-wish">发给蛋蛋</button></div>
@@ -531,6 +576,57 @@
     addEventListener('popstate', () => { location.hash === '#letter' ? open(false) : close(true); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !page.hidden) close(false); });
     if (location.hash === '#letter') open(false);
+  })();
+
+
+  // 通用二级界面：把各功能卡片收进子页，菜单点开
+  (function subpages() {
+    const pages = {};
+    document.querySelectorAll('section[data-page]').forEach(sec => {
+      const key = sec.dataset.page;
+      const wrap = document.createElement('div');
+      wrap.className = 'letter-page subpage'; wrap.id = 'page-' + key;
+      wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true');
+      wrap.setAttribute('aria-label', sec.dataset.title); wrap.hidden = true;
+      wrap.innerHTML = '<div class="letter-page-bar"><button type="button" class="letter-back">‹ 返回</button>' +
+        '<div class="letter-page-title"></div><div class="letter-bar-spacer"></div></div>' +
+        '<div class="letter-page-scroll"></div>';
+      wrap.querySelector('.letter-page-title').textContent = sec.dataset.title;
+      const scroll = wrap.querySelector('.letter-page-scroll');
+      sec.parentNode.insertBefore(wrap, sec);
+      scroll.appendChild(sec);
+      const bottom = document.createElement('button');
+      bottom.type = 'button'; bottom.className = 'letter-back-bottom'; bottom.textContent = '‹ 返回小站';
+      scroll.appendChild(bottom);
+      pages[key] = wrap;
+      const close = () => { if (location.hash === '#page-' + key) history.back(); else hide(key); };
+      wrap.querySelector('.letter-back').addEventListener('click', close);
+      bottom.addEventListener('click', close);
+    });
+    function hide(key){ if(pages[key]) pages[key].hidden = true;
+      if(!Object.values(pages).some(p=>!p.hidden)) document.body.classList.remove('subpage-open'); }
+    function show(key){ Object.keys(pages).forEach(hide);
+      if(pages[key]){ pages[key].hidden=false; document.body.classList.add('subpage-open');
+        pages[key].querySelector('.letter-page-scroll').scrollTop = 0; } }
+    document.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.open;
+        if (key === 'letter') { document.getElementById('open-letter').click(); return; }
+        show(key);
+        if (location.hash !== '#page-' + key) history.pushState({page:key}, '', '#page-' + key);
+      });
+    });
+    function fromHash(){ const m = location.hash.match(/^#page-(\w+)$/);
+      if (m && pages[m[1]]) show(m[1]); else Object.keys(pages).forEach(hide); }
+    addEventListener('popstate', fromHash);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && /^#page-/.test(location.hash)) history.back(); });
+    fromHash();
+    // 留言字数
+    const wish = document.getElementById('wish');
+    const count = document.createElement('div'); count.className = 'wish-count';
+    wish.after(count);
+    const upd = () => count.textContent = wish.value.length + ' / 500';
+    wish.addEventListener('input', upd); upd();
   })();
 
   fetch('/api/hello').then(r => r.json()).then(d => {
