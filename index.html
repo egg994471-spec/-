@@ -467,7 +467,7 @@
     <button id="praise-btn" style="width:100%">再夸一句</button>
   </section>
   <section class="card" data-page="reasons" data-title="💖 喜欢你的理由">
-    <h2>💖 喜欢你的理由</h2><div class="draw-card" id="reason-box">点一下，随机一个理由</div>
+    <h2>💖 喜欢你的理由</h2><div class="draw-card" id="reason-box">点一下…随机一个理由</div>
     <div class="row"><button class="ghost" id="reason-prev">上一个</button><button id="reason-next">下一个理由</button></div>
     <p id="reason-idx" style="opacity:.65"></p>
   </section>
@@ -835,7 +835,7 @@
   $('praise-btn').addEventListener('click',()=>{$('praise-box').textContent=pick(praiseA)+pick(praiseB)+pick(praiseC);});
   // 理由52
   const reasonBase=['你说话特别可爱','你会接住我的小情绪','你给我制造小惊喜','你分享视频的样子很甜','你愿意听我胡思乱想','你让我想变得更稳定','你的笑容治愈我','你很上心','你尊重我的想法','和你聊天很踏实','你让我感觉被需要','你包容我的不安','你的一举一动都撩动我','你让平凡日子发光','你是我想长久陪伴的人','你让我心甘情愿变柔软','你出现后我不再保持距离','双向奔赴的感觉真好','你记得我的小事','你安慰人很温柔'];
-  const reasons=Array.from({length:52},(_,i)=>'第'+(i+1)+'个理由：'+reasonBase[i%reasonBase.length]+(i>=reasonBase.length?'（重要到要再说一遍）':'')+'。');
+  const reasons=Array.from({length:52},(_,i)=>'第'+(i+1)+'个理由：'+reasonBase[i%reasonBase.length]+(i>=reasonBase.length?'（重要到要再说一遍）':'')+'…');
   let rIdx=store.get('reasonIdx',0);
   function showReason(){$('reason-box').textContent=reasons[rIdx];$('reason-idx').textContent=(rIdx+1)+' / 52';store.set('reasonIdx',rIdx);}
   showReason();
