@@ -269,6 +269,46 @@
   .mini-list{text-align:left;line-height:2}
   .tag{display:inline-block;background:#ffe3ec;color:#c23368;border-radius:999px;padding:.15rem .8rem;margin:.2rem;font-weight:700}
   @media(prefers-color-scheme:dark){.tag{background:rgba(255,107,154,.2);color:#ffc2d4}}
+
+  /* 双人留言板 */
+  .board-step{text-align:left;font-weight:800;color:#e0447c;margin:1.1rem 0 .6rem}
+  @media(prefers-color-scheme:dark){.board-step{color:#ff9ebb}}
+  .board-who{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .who-btn{padding:1.1rem .5rem;font-size:1.15rem;background:rgba(255,255,255,.7);color:#c23368;box-shadow:none;border:2.5px solid transparent;border-radius:1.2rem}
+  .who-btn .who-ic{display:block;font-size:2.2rem;margin-bottom:.3rem}
+  .who-btn.sel-yanyan{border-color:#ff6b9a;background:linear-gradient(160deg,#ffe3ec,#fff0f4)}
+  .who-btn.sel-dandan{border-color:#f5a623;background:linear-gradient(160deg,#fff3d6,#fff8e6);color:#9a6200}
+  @media(prefers-color-scheme:dark){.who-btn{background:rgba(255,255,255,.08);color:#ffc2d4}}
+  .board-moods{display:flex;flex-wrap:wrap;gap:.5rem}
+  .board-mood{padding:.55rem .85rem;font-size:.98rem;background:rgba(255,255,255,.7);color:#c23368;box-shadow:none;border:2px solid transparent}
+  .board-mood.sel{border-color:#ff6b9a;background:#ffe3ec}
+  @media(prefers-color-scheme:dark){.board-mood{background:rgba(255,255,255,.08);color:#ffc2d4}.board-mood.sel{background:rgba(255,107,154,.22)}}
+  #board-send{width:100%;padding:1rem;font-size:1.08rem;margin-top:.9rem}
+  #board-send:disabled{opacity:.55}
+  #board-status{min-height:1.6em;margin-top:.7rem;font-weight:700;color:#e0447c}
+  @media(prefers-color-scheme:dark){#board-status{color:#ff9ebb}}
+  .board-head{display:flex;align-items:center;justify-content:space-between;margin:1.6rem 0 .4rem}
+  .board-head b{color:#e0447c}
+  @media(prefers-color-scheme:dark){.board-head b{color:#ff9ebb}}
+  .board-timeline{text-align:left;position:relative;padding-left:2.6rem;margin-top:.8rem}
+  .board-timeline:before{content:"";position:absolute;left:1.05rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(#ff6b9a,#ffd6e0)}
+  .board-item{position:relative;margin:0 0 1rem;border-radius:1.15rem;padding:.95rem 1.05rem;line-height:1.75;border:1px solid;word-break:break-word}
+  .board-item.yanyan{background:linear-gradient(160deg,#fff0f4,#ffe3ec);border-color:#ffb3c6}
+  .board-item.dandan{background:linear-gradient(160deg,#fff8e6,#fff3d6);border-color:#ffd98a}
+  @media(prefers-color-scheme:dark){.board-item.yanyan{background:rgba(255,107,154,.14)}.board-item.dandan{background:rgba(245,166,35,.12)}}
+  .board-avatar{position:absolute;left:-2.6rem;top:.7rem;width:2.15rem;height:2.15rem;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;background:#fff;border:2px solid #ffb3c6;z-index:1}
+  .board-item.dandan .board-avatar{border-color:#ffd98a}
+  @media(prefers-color-scheme:dark){.board-avatar{background:#33222a}}
+  .board-meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:.35rem;font-size:.85rem}
+  .board-name{font-weight:900}
+  .board-item.yanyan .board-name{color:#e0447c}
+  .board-item.dandan .board-name{color:#b97a00}
+  @media(prefers-color-scheme:dark){.board-item.yanyan .board-name{color:#ff9ebb}.board-item.dandan .board-name{color:#ffd98a}}
+  .board-mood-chip{background:rgba(255,255,255,.75);border-radius:999px;padding:.05rem .6rem;font-weight:700}
+  @media(prefers-color-scheme:dark){.board-mood-chip{background:rgba(255,255,255,.12)}}
+  .board-time{opacity:.55}
+  .board-text{white-space:pre-wrap;font-size:1.03rem}
+  .board-empty{opacity:.65;line-height:1.9;padding:1.4rem .5rem}
   footer { margin-top: 2rem; font-size: .82rem; opacity: .5; }
 </style>
 </head>
@@ -303,11 +343,11 @@
 
 
   <nav class="menu-grid" aria-label="小站菜单">
-    <button type="button" class="menu-tile wide" data-open="letter"><span class="ic">💌</span><b>表白那天的小作文</b><span>蛋蛋一字一句写给妍妍的话</span></button>
+    <button type="button" class="menu-tile wide" data-open="board"><span class="ic">💬</span><b>我们的留言板</b><span>妍妍和蛋蛋都可以写…一整条时间轴都是我们的话…</span></button>
     <button type="button" class="menu-tile" data-open="fest"><span class="ic">🎂</span><b>生日 &amp; 节日</b><span>倒计时都在这里</span></button>
     <button type="button" class="menu-tile" data-open="game"><span class="ic">🎲</span><b>纠结一下</b><span>今天吃什么 · 周末去哪玩</span></button>
     <button type="button" class="menu-tile" data-open="code"><span class="ic">🔐</span><b>暗号信箱</b><span>输入我们的日子打开</span></button>
-    <button type="button" class="menu-tile" data-open="wish"><span class="ic">💝</span><b>留言 / 许愿</b><span>想对我说什么嘛…</span></button>
+    <button type="button" class="menu-tile" data-open="wish"><span class="ic">💝</span><b>许个愿</b><span>悄悄许愿…我会看到的…</span></button>
     <button type="button" class="menu-tile" data-open="note"><span class="ic">✉️</span><b>小纸条</b><span>我留给你的话…</span></button>
 
     <div class="menu-cat">💗 想你的时候</div>
@@ -318,6 +358,7 @@
     <button type="button" class="menu-tile" data-open="hug"><span class="ic">🤗</span><b>抱抱券</b><span>随时来兑换抱抱…</span></button>
     <button type="button" class="menu-tile" data-open="scratch"><span class="ic">🎁</span><b>刮刮乐</b><span>刮开有惊喜</span></button>
     <div class="menu-cat">📖 我们的故事</div>
+    <button type="button" class="menu-tile" data-open="letter"><span class="ic">💌</span><b>表白那天的小作文</b><span>蛋蛋一字一句写给妍妍的话</span></button>
     <button type="button" class="menu-tile" data-open="timeline"><span class="ic">🕰️</span><b>我们的时光轴</b><span>从心动到在一起</span></button>
     <button type="button" class="menu-tile" data-open="miles"><span class="ic">🏆</span><b>纪念日里程碑</b><span>100天、520天…</span></button>
     <button type="button" class="menu-tile" data-open="list100"><span class="ic">📝</span><b>恋爱清单</b><span>想和你做的100件事</span></button>
@@ -337,6 +378,26 @@
     <button type="button" class="menu-tile" data-open="countdown"><span class="ic">⏳</span><b>重要日子秒数</b><span>一秒一秒数着等</span></button>
     <button type="button" class="menu-tile" data-open="hearts"><span class="ic">💞</span><b>爱心雨</b><span>让爱心下个不停</span></button>
   </nav>
+
+
+  <section class="card" data-page="board" data-title="💬 我们的留言板">
+    <h2>💬 我们的留言板</h2>
+    <p style="opacity:.75;line-height:1.8;margin:.2rem 0 0">妍妍和蛋蛋都可以写在这里…<br>一整条时间轴…都是我们说过的话…</p>
+    <div class="board-step">① 你是谁嘛…</div>
+    <div class="board-who">
+      <button type="button" class="who-btn" id="who-yanyan"><span class="who-ic">🌸</span>我是妍妍</button>
+      <button type="button" class="who-btn" id="who-dandan"><span class="who-ic">🥚</span>我是蛋蛋</button>
+    </div>
+    <div class="board-step">② 此刻心情怎么样嘛…</div>
+    <div class="board-moods" id="board-moods"></div>
+    <div class="board-step">③ 写下来嘛…</div>
+    <textarea id="board-text" maxlength="500" placeholder="想对对方说什么…都写在这里…"></textarea>
+    <div class="wish-count" id="board-count">0 / 500</div>
+    <button id="board-send">先选你是谁嘛…</button>
+    <div id="board-status"></div>
+    <div class="board-head"><b>🕰️ 我们的时间轴</b><button type="button" class="ghost" id="board-refresh" style="padding:.45rem 1rem">刷新</button></div>
+    <div class="board-timeline" id="board-timeline"><div class="board-empty">正在翻我们的话…</div></div>
+  </section>
 
   <section class="card" data-page="fest" data-title="🎂 生日 & 节日倒计时">
     <h2>🎂 妍妍的生日 &amp; 节日倒计时</h2>
@@ -952,6 +1013,80 @@
     $('home-praise').addEventListener('click',e=>{$('home-play-msg').textContent=pick(praiseA)+pick(praiseB)+pick(praiseC);burst(e.clientX,e.clientY,8);});
     $('home-hearts').addEventListener('click',()=>{let n=0;const t=setInterval(()=>{burst(Math.random()*innerWidth,innerHeight*.75,6);if(++n>14)clearInterval(t);},220);});
     $('home-fortune').addEventListener('click',e=>{$('home-play-msg').textContent=pick(fortunes);burst(e.clientX,e.clientY,10);});
+  })();
+
+
+  // 双人留言板：选身份 + 心情 + 时间轴（后端 /api/board）
+  (function board(){
+    const moodDefs=[['🥰','甜甜的'],['😊','开心'],['😌','放松'],['🥺','想你了'],['😴','困困的'],['😤','小生气'],['🤒','不舒服'],['🌈','元气满满']];
+    const moodName=Object.fromEntries(moodDefs);
+    let who=store.get('boardWho','');
+    let mood='🥰';
+    let loaded=false, sending=false;
+    const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function fmtTime(iso){const d=new Date(iso);if(isNaN(d))return '';
+      const p=n=>String(n).padStart(2,'0');
+      return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());}
+    function renderWho(){
+      $('who-yanyan').className='who-btn'+(who==='yanyan'?' sel-yanyan':'');
+      $('who-dandan').className='who-btn'+(who==='dandan'?' sel-dandan':'');
+      $('board-send').textContent = who==='yanyan' ? '以妍妍的身份发出去 🌸'
+        : who==='dandan' ? '以蛋蛋的身份发出去 🥚' : '先选你是谁嘛…';
+    }
+    function renderMoods(){
+      $('board-moods').innerHTML=moodDefs.map(([m,n])=>
+        '<button type="button" class="board-mood'+(m===mood?' sel':'')+'" data-board-mood="'+m+'">'+m+' '+n+'</button>').join('');
+      document.querySelectorAll('[data-board-mood]').forEach(b=>b.addEventListener('click',()=>{mood=b.dataset.boardMood;renderMoods();}));
+    }
+    $('who-yanyan').addEventListener('click',e=>{who='yanyan';store.set('boardWho',who);renderWho();burst(e.clientX,e.clientY,8);});
+    $('who-dandan').addEventListener('click',e=>{who='dandan';store.set('boardWho',who);renderWho();burst(e.clientX,e.clientY,8);});
+    const updCount=()=>$('board-count').textContent=$('board-text').value.length+' / 500';
+    $('board-text').addEventListener('input',updCount);
+    function renderList(messages){
+      const box=$('board-timeline');
+      if(!messages.length){box.innerHTML='<div class="board-empty">时间轴还空空的…<br>写下第一句嘛…以后回头看都是回忆…</div>';return;}
+      box.innerHTML=messages.map(m=>{
+        const isY=m.who==='yanyan';
+        return '<div class="board-item '+(isY?'yanyan':'dandan')+'">'
+          +'<div class="board-avatar">'+(isY?'🌸':'🥚')+'</div>'
+          +'<div class="board-meta"><span class="board-name">'+(isY?'妍妍':'蛋蛋')+'</span>'
+          +'<span class="board-mood-chip">'+esc(m.mood||'🥰')+' '+esc(moodName[m.mood]||'')+'</span>'
+          +'<span class="board-time">'+fmtTime(m.at)+'</span></div>'
+          +'<div class="board-text">'+esc(m.text)+'</div></div>';
+      }).join('');
+    }
+    async function loadBoard(){
+      try{
+        const r=await fetch('/api/board',{cache:'no-store'});
+        if(!r.ok)throw new Error('bad');
+        const d=await r.json();
+        renderList(d.messages||[]);loaded=true;
+      }catch{
+        if(!loaded)$('board-timeline').innerHTML='<div class="board-empty">没翻出来…点刷新再试一次嘛…</div>';
+      }
+    }
+    $('board-refresh').addEventListener('click',loadBoard);
+    document.querySelectorAll('[data-open="board"]').forEach(b=>b.addEventListener('click',loadBoard));
+    if(location.hash==='#page-board')loadBoard();
+    $('board-send').addEventListener('click',async e=>{
+      const status=$('board-status');
+      if(sending)return;
+      if(!who){status.textContent='先选一下你是谁嘛…妍妍还是蛋蛋…';return;}
+      const text=$('board-text').value.trim();
+      if(!text){status.textContent='先写点什么再发呀…';return;}
+      sending=true;$('board-send').disabled=true;status.textContent='正在贴到时间轴上…';
+      try{
+        const r=await fetch('/api/board',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({who,mood,text})});
+        if(!r.ok)throw new Error('bad');
+        $('board-text').value='';updCount();
+        status.textContent=who==='yanyan'?'发出去啦…蛋蛋会看到的 ❤':'发出去啦…妍妍会看到的 ❤';
+        burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,24);
+        await loadBoard();
+      }catch{status.textContent='没发出去…再试一次嘛…';}
+      sending=false;$('board-send').disabled=false;
+    });
+    renderWho();renderMoods();updCount();
   })();
 
   fetch('/api/hello').then(r => r.json()).then(d => {
