@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="/glass.css">
 <title>给妍妍 ❤</title>
 <meta name="description" content="蛋蛋给妍妍做的小站…我们在一起的每一天都在这里…">
 <meta name="theme-color" content="#ffb3c6">
@@ -472,6 +473,12 @@ input[type="date"]{width:100%;border:1.5px solid rgba(224,68,124,.35);border-rad
 <button type="button" class="menu-tile" data-open="breath"><span class="ic">🫧</span><b>深呼吸</b><span>累了就慢慢呼吸</span></button>
 <button type="button" class="menu-tile" data-open="countdown"><span class="ic">⏳</span><b>重要日子秒数</b><span>一秒一秒数着等</span></button>
 <button type="button" class="menu-tile" data-open="hearts"><span class="ic">💞</span><b>爱心雨</b><span>让爱心下个不停</span></button>
+<div class="menu-cat">✨ 新玩法</div>
+<button type="button" class="menu-tile" data-open="dailyq"><span class="ic">💌</span><b>每日一问</b><span>一天一个问题…攒成我们的日记…</span></button>
+<button type="button" class="menu-tile" data-open="jar"><span class="ic">🫙</span><b>爱心收集罐</b><span>把想念一颗颗收进罐子里…</span></button>
+<button type="button" class="menu-tile" data-open="sync"><span class="ic">🎯</span><b>默契大考验</b><span>两个人轮流选…看看默契几分…</span></button>
+<button type="button" class="menu-tile" data-open="bottle"><span class="ic">🌠</span><b>星空许愿瓶</b><span>愿望装进瓶子…摇一摇捞一个…</span></button>
+<button type="button" class="menu-tile" data-open="charm"><span class="ic">🧸</span><b>情侣挂件</b><span>拼一张专属小卡片…能保存…</span></button>
 </nav>
 <section class="card" data-page="wishwall" data-title="🌟 愿望栏">
 <h2>🌟 愿望栏</h2>
@@ -738,13 +745,67 @@ input[type="date"]{width:100%;border:1.5px solid rgba(224,68,124,.35);border-rad
 <div id="capsule-status" aria-live="polite" style="min-height:1.6em;margin-top:.7rem;font-weight:700;color:#e0447c"></div>
 <div id="capsule-list"></div>
 </section>
+<section class="card" data-page="dailyq" data-title="💌 每日一问">
+<h2>💌 每日一问</h2>
+<p style="opacity:.75;line-height:1.8">一天一个问题…慢慢回答嘛…<br>答案存在这台手机的浏览器里…</p>
+<div class="draw-card" id="dq-question" style="min-height:6rem">今天的问题来啦…</div>
+<textarea id="dq-answer" maxlength="500" placeholder="写下你的回答嘛…随便写都好…"></textarea>
+<button id="dq-save" style="width:100%;margin-top:1rem">记下来 💌</button>
+<div id="dq-status" aria-live="polite" style="min-height:1.6em;margin-top:.7rem;font-weight:700;color:#e0447c"></div>
+<p id="dq-streak" style="opacity:.7"></p>
+<div id="dq-history"></div>
+</section>
+<section class="card" data-page="jar" data-title="🫙 爱心收集罐">
+<h2>🫙 爱心收集罐</h2>
+<p style="opacity:.75;line-height:1.8">想我的时候…就往罐子里收一颗爱心嘛…<br>攒满一百颗…就是一整罐的喜欢…</p>
+<div class="jar-wrap"><div class="jar-fill" id="jar-fill"></div><div class="jar-hearts" id="jar-hearts"></div></div>
+<div class="big-num"><span id="jar-count">0</span><span style="font-size:1.1rem"> 颗</span></div>
+<p id="jar-msg" style="min-height:1.8em;font-weight:700;color:#e0447c"></p>
+<button id="jar-add" style="width:100%;padding:1.15rem;font-size:1.15rem">💗 收一颗爱心</button>
+<div style="margin-top:.9rem"><button type="button" class="ghost" id="jar-reset">倒空罐子</button></div>
+</section>
+<section class="card" data-page="sync" data-title="🎯 默契大考验">
+<h2>🎯 默契大考验</h2>
+<p style="opacity:.75;line-height:1.8">两个人用同一台手机玩嘛…<br>先妍妍选…再换蛋蛋选…不许偷看…</p>
+<div class="draw-card" id="sync-box" style="min-height:7rem;white-space:pre-line">准备好啦嘛…</div>
+<div id="sync-opts"></div>
+<p id="sync-msg" aria-live="polite" style="min-height:1.8em;font-weight:700;color:#e0447c;line-height:1.8"></p>
+<button id="sync-btn" style="width:100%">开始考验 🎯</button>
+</section>
+<section class="card" data-page="bottle" data-title="🌠 星空许愿瓶">
+<h2>🌠 星空许愿瓶</h2>
+<p style="opacity:.75;line-height:1.8">把愿望装进瓶子里…交给星星保管嘛…<br>愿望存在这台手机的浏览器里…</p>
+<div class="bottle-stage" id="bottle-stage"><span class="bottle-ic">🍾</span><div style="opacity:.85;margin-top:.4rem">✨ 妍妍的许愿瓶 ✨</div></div>
+<input type="text" id="bottle-input" maxlength="120" placeholder="写一个愿望嘛…" style="text-align:center">
+<div class="row" style="margin-top:1rem">
+<button id="bottle-add" style="flex:1">装进瓶子 🌠</button>
+<button type="button" class="ghost" id="bottle-shake" style="flex:1">摇一摇捞一个</button>
+</div>
+<p id="bottle-msg" aria-live="polite" style="min-height:2.6em;font-weight:700;color:#e0447c;line-height:1.9"></p>
+<p id="bottle-count" style="opacity:.7"></p>
+</section>
+<section class="card" data-page="charm" data-title="🧸 情侣挂件">
+<h2>🧸 情侣挂件</h2>
+<p style="opacity:.75;line-height:1.8">挑一挑小图标和颜色…拼一张我们的专属卡片嘛…<br>拼好可以保存成图片…</p>
+<canvas class="charm-canvas" id="charm-canvas" width="640" height="640"></canvas>
+<div class="board-step">妍妍的图标嘛…</div>
+<div class="pick-row" id="charm-left"></div>
+<div class="board-step">蛋蛋的图标嘛…</div>
+<div class="pick-row" id="charm-right"></div>
+<div class="board-step">底色嘛…</div>
+<div class="pick-row" id="charm-bg"></div>
+<input type="text" id="charm-text" maxlength="16" placeholder="卡片上的字…不写就是妍妍 ❤ 蛋蛋…" style="text-align:center;margin-top:.6rem">
+<button id="charm-save" style="width:100%;margin-top:1rem">保存这张挂件 🧸</button>
+<p id="charm-msg" aria-live="polite" style="min-height:1.6em;font-weight:700;color:#e0447c"></p>
+</section>
 <footer id="server">小站运行中 ❤</footer>
 </main>
 <nav class="quick-nav" aria-label="快捷入口">
-<button type="button" id="qn-home">🏠 首页</button>
-<button type="button" data-open="wishwall">🌟 愿望</button>
-<button type="button" data-open="board">💬 留言</button>
-<button type="button" data-open="gift">🎁 惊喜</button>
+<span class="qn-indicator" aria-hidden="true"></span>
+<button type="button" id="qn-home" data-nav="home"><span class="qn-ic">🏠</span><span>首页</span></button>
+<button type="button" data-open="wishwall" data-nav="wishwall"><span class="qn-ic">🌟</span><span>愿望</span></button>
+<button type="button" data-open="board" data-nav="board"><span class="qn-ic">💬</span><span>留言</span></button>
+<button type="button" data-open="gift" data-nav="gift"><span class="qn-ic">🎁</span><span>惊喜</span></button>
 </nav>
 <script>
 const START = new Date('2026-08-27T00:00:00+08:00');
@@ -1384,5 +1445,6 @@ fetch('/api/hello').then(r => r.json()).then(d => {
 document.getElementById('server').textContent = '小站运行中 ❤ ' + d.message;
 }).catch(() => {});
 </script>
+<script src="/extra.js" defer></script>
 </body>
 </html>
