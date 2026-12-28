@@ -1,5 +1,5 @@
-const CACHE='dandan-home-v3';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/','/manifest.webmanifest','/icon.svg','/glass.css','/extra.js'])).then(()=>self.skipWaiting()))});
+const CACHE='dandan-home-v4';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/','/manifest.webmanifest','/icon.svg','/glass.css','/extra.js','/glass2.css','/fun.js','/base.css','/main.js'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
