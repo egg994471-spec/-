@@ -152,10 +152,10 @@ export default async function handler(req, res) {
       return res.status(500).json({ ok: false, error: 'store failed' });
     }
 
-    // 新愿望邮件提醒蛋蛋（测试愿望不发）；呆呆另有定时检查多渠道提醒
+    // 新愿望邮件提醒蛋蛋 QQ 邮箱（测试愿望不发）；呆呆另有小脚本多渠道提醒
     if (!test) {
       await sendEmail(
-        GMAIL,
+        QQ_EMAIL,
         '妍妍在愿望栏许愿啦 🌟',
         `妍妍想要：${text}\n许愿时间：${record.at}\n去小站愿望栏看看嘛…计时已经开始啦…`,
       );
